@@ -8,7 +8,7 @@ This is a .NET client for the [Firefly III](https://firefly-iii.org) personal fi
 This C# SDK is a hand-maintained client for the Firefly III API, built on Refit and System.Text.Json. It is kept in sync with the Firefly III OpenAPI specification manually — updates are applied directly to the source.
 
 - API version: 6.7.8 (v1 endpoints, plus the two v2 endpoints last documented in 6.2.21)
-- SDK version: 6.7.8.3 (tracks the API version; a 4th revision component denotes client-only changes)
+- SDK version: 6.7.8.4 (tracks the API version; a 4th revision component denotes client-only changes)
 - Source specification: [api/firefly-iii-v6.7.8-v1.yaml](api/firefly-iii-v6.7.8-v1.yaml) (upstream stopped publishing v2 specs after 6.2.21)
 - All released specifications (0.10.4 – 6.7.8): [api/](api/)
 
@@ -92,6 +92,12 @@ A runnable end-to-end example (create + delete a transaction) lives in [src/Exam
 Refit throws `Refit.ApiException` for non-success status codes; the JSON error payload is
 available via `ex.Content` and can be deserialized to the spec's error models
 (`ValidationError`, `NotFound`, `Unauthenticated`, ...) with `SerializerOptions.Default`.
+
+Every request sends `Accept: application/json`, so a missing, expired or revoked token fails
+as a 401. Without it the server redirects to its HTML login page, which `HttpClient` follows,
+and the call failed as a `200` that could not be deserialized (`'<' is an invalid start of a
+value`). Checked against a demo server: a bad token now gives `401 Unauthorized`, and the
+`/v1/data/export/*` routes still return their file with that `Accept`.
 
 ## Notes
 

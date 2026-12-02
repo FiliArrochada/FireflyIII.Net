@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Net.Http;
 using System.Threading.Tasks;
 using FireflyIIINet.Api;
@@ -97,6 +98,24 @@ namespace FireflyIIINet.Test
             Assert.Equal(HttpMethod.Post, cap.LastRequest.Method);
             Assert.NotNull(cap.LastRequest.Content);
             Assert.Equal("application/json", cap.LastRequest.Content.Headers.ContentType?.MediaType);
+        }
+
+        /// <summary>
+        /// Every request asks for JSON, so Firefly III answers a rejected token with a 401
+        /// instead of a redirect to its HTML login page. The interface-level header must
+        /// survive a method's own [Headers] (FireRule's Content-Type).
+        /// </summary>
+        [Fact]
+        public async Task Requests_Send_Accept_Json_Alongside_Method_Headers()
+        {
+            var (search, searchCap) = Build<ISearchApi>("{\"data\":[]}");
+            await search.SearchAccounts("000028589087002", AccountSearchFieldFilter.Number);
+            Assert.Contains("application/json", searchCap.LastRequest.Headers.Accept.Select(a => a.MediaType));
+
+            var (rules, rulesCap) = Build<IRulesApi>("");
+            await rules.FireRule("1", start: new DateTime(2026, 8, 1), end: new DateTime(2026, 8, 15));
+            Assert.Contains("application/json", rulesCap.LastRequest.Headers.Accept.Select(a => a.MediaType));
+            Assert.Equal("application/json", rulesCap.LastRequest.Content.Headers.ContentType?.MediaType);
         }
 
         [Fact]

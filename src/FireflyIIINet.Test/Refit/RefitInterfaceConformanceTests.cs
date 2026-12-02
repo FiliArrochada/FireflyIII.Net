@@ -30,6 +30,19 @@ namespace FireflyIIINet.Test.RefitConformance
                 .Select(t => new object[] { t });
         }
 
+        // Every interface asks for JSON. Without an Accept header Firefly III answers a rejected
+        // token with a 302 to its HTML login page; HttpClient follows it and the caller gets a
+        // 200 whose body fails to deserialize ("'<' is an invalid start of a value") instead of
+        // a 401. The export and attachment-download routes accept it too and still send the file.
+        [Theory]
+        [MemberData(nameof(ApiInterfaces))]
+        public void Interface_Requests_Json(Type apiInterface)
+        {
+            var headers = apiInterface.GetCustomAttribute<HeadersAttribute>();
+            Assert.True(headers != null && headers.Headers.Contains("Accept: application/json"),
+                $"{apiInterface.Name}: missing [Headers(\"Accept: application/json\")] on the interface");
+        }
+
         [Theory]
         [MemberData(nameof(ApiInterfaces))]
         public void Interface_Methods_Are_Wellformed(Type apiInterface)

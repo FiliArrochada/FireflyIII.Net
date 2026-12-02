@@ -7,6 +7,7 @@ using Refit;
 
 namespace FireflyIIINet.Api
 {
+    [Headers("Accept: application/json")]
     public interface IAttachmentsApi
     {
         [Delete("/v1/attachments/{id}")]

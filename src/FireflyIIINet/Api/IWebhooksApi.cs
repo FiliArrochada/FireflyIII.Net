@@ -6,6 +6,7 @@ using Refit;
 
 namespace FireflyIIINet.Api
 {
+    [Headers("Accept: application/json")]
     public interface IWebhooksApi
     {
         [Delete("/v1/webhooks/{id}")]

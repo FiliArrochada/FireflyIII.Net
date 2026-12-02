@@ -6,6 +6,7 @@ using Refit;
 
 namespace FireflyIIINet.Api
 {
+    [Headers("Accept: application/json")]
     public interface ICurrenciesApi
     {
         // Body-less POSTs: Content-Type is mandatory anyway, see IRulesApi.FireRule.

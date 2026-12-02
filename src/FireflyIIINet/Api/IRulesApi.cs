@@ -6,6 +6,7 @@ using Refit;
 
 namespace FireflyIIINet.Api
 {
+    [Headers("Accept: application/json")]
     public interface IRulesApi
     {
         [Delete("/v1/rules/{id}")]

@@ -6,6 +6,7 @@ using Refit;
 
 namespace FireflyIIINet.Api
 {
+    [Headers("Accept: application/json")]
     public interface IBudgetsApi
     {
         [Delete("/v1/budgets/{id}")]

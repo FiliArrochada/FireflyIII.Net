@@ -6,6 +6,7 @@ using Refit;
 
 namespace FireflyIIINet.Api
 {
+    [Headers("Accept: application/json")]
     public interface IPreferencesApi
     {
         [Get("/v1/preferences/{name}")]

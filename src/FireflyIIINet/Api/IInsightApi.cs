@@ -6,6 +6,7 @@ using Refit;
 
 namespace FireflyIIINet.Api
 {
+    [Headers("Accept: application/json")]
     public interface IInsightApi
     {
         [Get("/v1/insight/expense/asset")]

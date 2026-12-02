@@ -7,6 +7,7 @@ using Refit;
 
 namespace FireflyIIINet.Api
 {
+    [Headers("Accept: application/json")]
     public interface IDataApi
     {
         [Post("/v1/data/bulk/transactions")]

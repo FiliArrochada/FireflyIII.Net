@@ -6,6 +6,7 @@ using Refit;
 
 namespace FireflyIIINet.Api
 {
+    [Headers("Accept: application/json")]
     public interface IAvailableBudgetsApi
     {
         [Get("/v1/available-budgets/{id}")]

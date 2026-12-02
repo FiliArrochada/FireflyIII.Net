@@ -6,6 +6,7 @@ using Refit;
 
 namespace FireflyIIINet.Api
 {
+    [Headers("Accept: application/json")]
     public interface ISummaryApi
     {
         [Get("/v1/summary/basic")]

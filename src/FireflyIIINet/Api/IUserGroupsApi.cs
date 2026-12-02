@@ -6,6 +6,7 @@ using Refit;
 
 namespace FireflyIIINet.Api
 {
+    [Headers("Accept: application/json")]
     public interface IUserGroupsApi
     {
         [Get("/v1/user-groups/{id}")]

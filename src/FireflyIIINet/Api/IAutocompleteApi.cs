@@ -6,6 +6,7 @@ using Refit;
 
 namespace FireflyIIINet.Api
 {
+    [Headers("Accept: application/json")]
     public interface IAutocompleteApi
     {
         [Get("/v1/autocomplete/accounts")]

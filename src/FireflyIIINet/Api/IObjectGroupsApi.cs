@@ -6,6 +6,7 @@ using Refit;
 
 namespace FireflyIIINet.Api
 {
+    [Headers("Accept: application/json")]
     public interface IObjectGroupsApi
     {
         [Delete("/v1/object-groups/{id}")]
