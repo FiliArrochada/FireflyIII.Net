@@ -31,7 +31,7 @@ jobs:
       - name: Setup .NET 10 (file-based apps)
         uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: 10.0.x
+          global-json-file: global.json
 
       - name: Check for new upstream specs
         id: check
