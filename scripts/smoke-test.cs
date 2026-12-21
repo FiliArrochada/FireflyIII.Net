@@ -56,9 +56,8 @@ async Task Check(string name, Func<Task<string>> call, bool skipIfDisabled = fal
     {
         Console.WriteLine($"PASS {name}: {await call()}");
     }
-    catch (ApiException ex) when (skipIfDisabled && (int)ex.StatusCode == 404 && ex.Content?.TrimStart().StartsWith("<") == true)
+    catch (ApiException ex) when (skipIfDisabled && (int)ex.StatusCode == 404 && IsSwitchedOff(ex.Content))
     {
-        // An HTML 404 (not the API's JSON one): the server has the feature switched off.
         Console.WriteLine($"SKIP {name}: switched off on this server");
     }
     catch (ApiException ex)
@@ -73,6 +72,12 @@ async Task Check(string name, Func<Task<string>> call, bool skipIfDisabled = fal
         Console.WriteLine($"FAIL {name}: {ex.GetType().Name}: {Trunc(ex.Message)}");
     }
 }
+
+// A 404 from a list route that exists means the server has that feature switched off: some
+// servers answer an HTML page, others the API's JSON NotFoundHttpException. 6.7.22 throws
+// "Webhooks are not enabled." for webhooks, but renders it as the generic "Resource not found".
+static bool IsSwitchedOff(string? content) =>
+    content != null && (content.TrimStart().StartsWith("<") || content.Contains("\"NotFoundHttpException\""));
 
 static string Trunc(string? s) => s == null ? "" : s.Length > 300 ? s[..300] + "..." : s;
 
