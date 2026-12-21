@@ -8,7 +8,7 @@ This is a .NET client for the [Firefly III](https://firefly-iii.org) personal fi
 This C# SDK is a hand-maintained client for the Firefly III API, built on Refit and System.Text.Json. It is kept in sync with the Firefly III OpenAPI specification manually — updates are applied directly to the source.
 
 - API version: 6.7.8 (v1 endpoints, plus the two v2 endpoints last documented in 6.2.21)
-- SDK version: 6.7.8.4 (tracks the API version; a 4th revision component denotes client-only changes)
+- SDK version: 6.7.8.5 (tracks the API version; a 4th revision component denotes client-only changes)
 - Source specification: [api/firefly-iii-v6.7.8-v1.yaml](api/firefly-iii-v6.7.8-v1.yaml) (upstream stopped publishing v2 specs after 6.2.21)
 - All released specifications (0.10.4 – 6.7.8): [api/](api/)
 
@@ -144,6 +144,11 @@ value`). Checked against a demo server: a bad token now gives `401 Unauthorized`
   `configuration.enable_batch_processing`, which the spec lists nowhere. Without them the whole
   list failed to deserialize. An unrecognised title reads as `Unknown`, as with rule keywords;
   don't send it back. Checked against a live 6.7.9: all 33 settings read.
+- `ListSpecificCurrencyExchangeRateOnDate` (`GET /v1/exchange-rates/{from}/{to}/{date}`) returns
+  a `CurrencyExchangeRateSingle`: the spec calls the answer a list, but the server sends the one
+  rate on that date, or a 404 when there is none, and ignores `limit` and `page`. As a list, every
+  successful call failed to deserialize. Checked against a live 6.7.22 (`scripts/smoke-test.cs`):
+  the call reads the single rate.
 - `IDataApi.DestroyData`'s `unused` is a `bool?`: the spec types it as an int64 array, but the
   server validates it as `true`/`false`.
 - `GET /v1/release-notes/{version}` has two methods: `GetReleaseNotes(version)`, and

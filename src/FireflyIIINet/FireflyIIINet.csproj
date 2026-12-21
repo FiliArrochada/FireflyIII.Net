@@ -14,7 +14,7 @@
     <RootNamespace>FireflyIIINet</RootNamespace>
     <!-- Version tracks the Firefly III API version (Major.Minor.Patch);
          the 4th revision component is bumped for client-only changes against the same API version. -->
-    <Version>6.7.8.4</Version>
+    <Version>6.7.8.5</Version>
     <DocumentationFile>bin\$(Configuration)\$(TargetFramework)\FireflyIIINet.xml</DocumentationFile>
     <!-- CS1591: undocumented members (Refit interfaces); CS8073: value-type != null in generated Equals -->
     <NoWarn>$(NoWarn);CS1591;CS8073</NoWarn>
@@ -23,7 +23,7 @@
     <RepositoryUrl>https://github.com/FiliArrochada/FireflyIII.Net.git</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
-    <PackageReleaseNotes>6.7.8.4, client-only fix against Firefly III API 6.7.8. Every request sends Accept: application/json, so a missing, expired or revoked token fails as a 401 Unauthorized; before, the server redirected to its HTML login page and the call failed as a 200 that could not be deserialized ('&lt;' is an invalid start of a value). 6.7.8.3: GetConfiguration reads the configuration.* settings the server returns and an unrecognised title as Unknown; the README lists what the server clears on null. 6.7.8.2: ClearedFields.Clear (update.Clear(u =&gt; u.TargetDate)) sends a field as null so the server removes it; BillUpdate.EndDate and ExtensionDate are DateTime?; RuleTriggerUpdate gains Prohibited, which the spec leaves out. 6.7.8.1: requests send only what the caller set; the bool/int fields of the *Update models are bool?/int?; *Store active defaults to true; piggy banks send account_id and a currency; responses read numbers as strings, date-times as dates and a null budget CurrencyDecimalPlaces; CategoryUpdate.Notes and Color are three-state.</PackageReleaseNotes>
+    <PackageReleaseNotes>6.7.8.5, client-only fix against Firefly III API 6.7.8. ListSpecificCurrencyExchangeRateOnDate returns a CurrencyExchangeRateSingle, the one rate the server sends for that date (a 404 when there is none); the spec calls it a list, and every successful call failed to deserialize. 6.7.8.4: Every request sends Accept: application/json, so a missing, expired or revoked token fails as a 401 Unauthorized; before, the server redirected to its HTML login page and the call failed as a 200 that could not be deserialized ('&lt;' is an invalid start of a value). 6.7.8.3: GetConfiguration reads the configuration.* settings the server returns and an unrecognised title as Unknown; the README lists what the server clears on null. 6.7.8.2: ClearedFields.Clear (update.Clear(u =&gt; u.TargetDate)) sends a field as null so the server removes it; BillUpdate.EndDate and ExtensionDate are DateTime?; RuleTriggerUpdate gains Prohibited, which the spec leaves out. 6.7.8.1: requests send only what the caller set; the bool/int fields of the *Update models are bool?/int?; *Store active defaults to true; piggy banks send account_id and a currency; responses read numbers as strings, date-times as dates and a null budget CurrencyDecimalPlaces; CategoryUpdate.Notes and Color are three-state.</PackageReleaseNotes>
     <Nullable>annotations</Nullable>
   </PropertyGroup>
 

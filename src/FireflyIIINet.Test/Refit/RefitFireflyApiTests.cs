@@ -221,6 +221,35 @@ namespace FireflyIIINet.Test
             Assert.NotNull(result.Data);
         }
 
+        // The 6.7.8 spec calls this a list (CurrencyExchangeRateArray), but the server's
+        // showSingleByDate answers jsonApiObject: one rate, or a 404 when there is none.
+        private const string SingleRateOnDateJson =
+            "{\"data\":{\"type\":\"exchange-rates\",\"id\":\"12\",\"attributes\":{" +
+            "\"created_at\":\"2026-12-01T10:00:00+01:00\",\"updated_at\":\"2026-12-01T10:00:00+01:00\"," +
+            "\"from_currency_id\":\"1\",\"from_currency_name\":\"Euro\",\"from_currency_code\":\"EUR\"," +
+            "\"from_currency_symbol\":\"€\",\"from_currency_decimal_places\":2," +
+            "\"to_currency_id\":\"8\",\"to_currency_name\":\"US Dollar\",\"to_currency_code\":\"USD\"," +
+            "\"to_currency_symbol\":\"$\",\"to_currency_decimal_places\":2," +
+            "\"rate\":\"1.084500000000\",\"date\":\"2026-12-01T00:00:00+01:00\"," +
+            "\"links\":[{\"rel\":\"self\",\"uri\":\"/exchange-rates/12\"}]}," +
+            "\"links\":{\"self\":\"https://demo.firefly-iii.org/api/v1/exchange-rates/12\"," +
+            "\"0\":{\"rel\":\"self\",\"uri\":\"/exchange-rates/12\"}}}}";
+
+        [Fact]
+        public async Task ListSpecificCurrencyExchangeRateOnDate_Reads_A_Single_Rate()
+        {
+            var (api, cap) = Build<ICurrencyExchangeRatesApi>(SingleRateOnDateJson);
+
+            var result = await api.ListSpecificCurrencyExchangeRateOnDate("EUR", "USD", "2026-12-01");
+
+            Assert.Equal(HttpMethod.Get, cap.LastRequest.Method);
+            Assert.Equal("/api/v1/exchange-rates/EUR/USD/2026-12-01", cap.LastRequest.RequestUri.AbsolutePath);
+            Assert.Equal("12", result.Data.Id);
+            Assert.Equal("EUR", result.Data.Attributes.FromCurrencyCode);
+            Assert.Equal("USD", result.Data.Attributes.ToCurrencyCode);
+            Assert.Equal("1.084500000000", result.Data.Attributes.Rate);
+        }
+
         [Fact]
         public async Task GetDefaultCurrency_Is_Alias_Of_Primary()
         {

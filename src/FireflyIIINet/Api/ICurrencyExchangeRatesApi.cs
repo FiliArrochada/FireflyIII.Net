@@ -27,8 +27,10 @@ namespace FireflyIIINet.Api
         [Get("/v1/exchange-rates/{from}/{to}")]
         Task<CurrencyExchangeRateArray> ListSpecificCurrencyExchangeRates(string from, string to, [Header("X-Trace-Id")] Guid? xTraceId = null, int? limit = null, int? page = null);
 
+        // The spec says CurrencyExchangeRateArray, but the server answers one rate (or a 404 when
+        // there is none on that date); limit and page are accepted and ignored.
         [Get("/v1/exchange-rates/{from}/{to}/{date}")]
-        Task<CurrencyExchangeRateArray> ListSpecificCurrencyExchangeRateOnDate(string from, string to, string date, [Header("X-Trace-Id")] Guid? xTraceId = null, int? limit = null, int? page = null);
+        Task<CurrencyExchangeRateSingle> ListSpecificCurrencyExchangeRateOnDate(string from, string to, string date, [Header("X-Trace-Id")] Guid? xTraceId = null, int? limit = null, int? page = null);
 
         [Post("/v1/exchange-rates")]
         [Headers("Content-Type: application/json")]

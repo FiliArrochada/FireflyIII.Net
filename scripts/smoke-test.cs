@@ -132,7 +132,19 @@ await List("ListBudget", () => Api<IBudgetsApi>().ListBudget(), r => r.Data.Coun
 await List("ListBudgetLimit", () => Api<IBudgetsApi>().ListBudgetLimit(start, end), r => r.Data.Count);
 await List("ListCurrency", () => Api<ICurrenciesApi>().ListCurrency(), r => r.Data.Count);
 await List("ListCurrencyExchangeRates", () => Api<ICurrencyExchangeRatesApi>().ListCurrencyExchangeRates(), r => r.Data.Count);
-await List("ListLinkType", () => Api<ILinksApi>().ListLinkType(), r => r.Data.Count);
+
+// 6.7.8.5: a pair's rate on one date is a single rate, though the spec calls it a list. Asked for
+// the first stored rate's own pair and date, so the server has one to send.
+await Check("ListSpecificCurrencyExchangeRateOnDate", async () =>
+{
+    var rates = Api<ICurrencyExchangeRatesApi>();
+    var first = (await rates.ListCurrencyExchangeRates(limit: 1)).Data.FirstOrDefault()?.Attributes;
+    if (first == null) return "no stored rates to ask for";
+    var r = (await rates.ListSpecificCurrencyExchangeRateOnDate(first.FromCurrencyCode, first.ToCurrencyCode, first.Date.ToString("yyyy-MM-dd"))).Data.Attributes;
+    return $"{r.FromCurrencyCode}->{r.ToCurrencyCode} on {r.Date:yyyy-MM-dd}: {r.Rate}";
+});
+
+await List("ListLinkType",() => Api<ILinksApi>().ListLinkType(), r => r.Data.Count);
 await List("ListTransactionLink", () => Api<ILinksApi>().ListTransactionLink(), r => r.Data.Count);
 await List("ListObjectGroups", () => Api<IObjectGroupsApi>().ListObjectGroups(), r => r.Data.Count);
 await List("ListPiggyBank", () => Api<IPiggyBanksApi>().ListPiggyBank(), r => r.Data.Count);
