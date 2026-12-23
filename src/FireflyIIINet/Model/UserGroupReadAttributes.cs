@@ -317,18 +317,18 @@ namespace FireflyIIINet.Model
                 hashCode = (hashCode * 59) + CanSeeMembers.GetHashCode();
                 if (Title != null)
                 {
-                    hashCode = (hashCode * 59) + Title.GetHashCode();
+                    hashCode = (hashCode * 59) + (Title?.GetHashCode() ?? 0);
                 }
-				hashCode = (hashCode * 59) + PrimaryCurrencyId.GetHashCode();
+				hashCode = (hashCode * 59) + (PrimaryCurrencyId?.GetHashCode() ?? 0);
                 if (PrimaryCurrencyCode != null)
                 {
-                    hashCode = (hashCode * 59) + PrimaryCurrencyCode.GetHashCode();
+                    hashCode = (hashCode * 59) + (PrimaryCurrencyCode?.GetHashCode() ?? 0);
                 }
-				hashCode = (hashCode * 59) + PrimaryCurrencySymbol.GetHashCode();
+				hashCode = (hashCode * 59) + (PrimaryCurrencySymbol?.GetHashCode() ?? 0);
                 hashCode = (hashCode * 59) + PrimaryCurrencyDecimalPlaces.GetHashCode();
                 if (Members != null)
                 {
-                    hashCode = (hashCode * 59) + Members.GetHashCode();
+                    hashCode = (hashCode * 59) + (Members?.GetHashCode() ?? 0);
                 }
                 return hashCode;
             }

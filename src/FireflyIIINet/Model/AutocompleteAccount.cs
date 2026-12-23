@@ -400,31 +400,31 @@ namespace FireflyIIINet.Model
             unchecked // Overflow is fine, just wrap
             {
                 int hashCode = 41;
-				hashCode = (hashCode * 59) + Id.GetHashCode();
-				hashCode = (hashCode * 59) + Name.GetHashCode();
-				hashCode = (hashCode * 59) + NameWithBalance.GetHashCode();
+				hashCode = (hashCode * 59) + (Id?.GetHashCode() ?? 0);
+				hashCode = (hashCode * 59) + (Name?.GetHashCode() ?? 0);
+				hashCode = (hashCode * 59) + (NameWithBalance?.GetHashCode() ?? 0);
                 hashCode = (hashCode * 59) + Active.GetHashCode();
-				hashCode = (hashCode * 59) + Type.GetHashCode();
-				hashCode = (hashCode * 59) + CurrencyId.GetHashCode();
-				hashCode = (hashCode * 59) + CurrencyName.GetHashCode();
-				hashCode = (hashCode * 59) + CurrencyCode.GetHashCode();
-				hashCode = (hashCode * 59) + CurrencySymbol.GetHashCode();
+				hashCode = (hashCode * 59) + (Type?.GetHashCode() ?? 0);
+				hashCode = (hashCode * 59) + (CurrencyId?.GetHashCode() ?? 0);
+				hashCode = (hashCode * 59) + (CurrencyName?.GetHashCode() ?? 0);
+				hashCode = (hashCode * 59) + (CurrencyCode?.GetHashCode() ?? 0);
+				hashCode = (hashCode * 59) + (CurrencySymbol?.GetHashCode() ?? 0);
                 hashCode = (hashCode * 59) + CurrencyDecimalPlaces.GetHashCode();
                 if (AccountCurrencyId != null)
                 {
-                    hashCode = (hashCode * 59) + AccountCurrencyId.GetHashCode();
+                    hashCode = (hashCode * 59) + (AccountCurrencyId?.GetHashCode() ?? 0);
                 }
                 if (AccountCurrencyName != null)
                 {
-                    hashCode = (hashCode * 59) + AccountCurrencyName.GetHashCode();
+                    hashCode = (hashCode * 59) + (AccountCurrencyName?.GetHashCode() ?? 0);
                 }
                 if (AccountCurrencyCode != null)
                 {
-                    hashCode = (hashCode * 59) + AccountCurrencyCode.GetHashCode();
+                    hashCode = (hashCode * 59) + (AccountCurrencyCode?.GetHashCode() ?? 0);
                 }
                 if (AccountCurrencySymbol != null)
                 {
-                    hashCode = (hashCode * 59) + AccountCurrencySymbol.GetHashCode();
+                    hashCode = (hashCode * 59) + (AccountCurrencySymbol?.GetHashCode() ?? 0);
                 }
                 hashCode = (hashCode * 59) + AccountCurrencyDecimalPlaces.GetHashCode();
                 return hashCode;

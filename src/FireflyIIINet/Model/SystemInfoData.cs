@@ -172,11 +172,11 @@ namespace FireflyIIINet.Model
             unchecked // Overflow is fine, just wrap
             {
                 int hashCode = 41;
-				hashCode = (hashCode * 59) + VarVersion.GetHashCode();
-				hashCode = (hashCode * 59) + ApiVersion.GetHashCode();
-				hashCode = (hashCode * 59) + PhpVersion.GetHashCode();
-				hashCode = (hashCode * 59) + Os.GetHashCode();
-				hashCode = (hashCode * 59) + Driver.GetHashCode();
+				hashCode = (hashCode * 59) + (VarVersion?.GetHashCode() ?? 0);
+				hashCode = (hashCode * 59) + (ApiVersion?.GetHashCode() ?? 0);
+				hashCode = (hashCode * 59) + (PhpVersion?.GetHashCode() ?? 0);
+				hashCode = (hashCode * 59) + (Os?.GetHashCode() ?? 0);
+				hashCode = (hashCode * 59) + (Driver?.GetHashCode() ?? 0);
                 return hashCode;
             }
         }

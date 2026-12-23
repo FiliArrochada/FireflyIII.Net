@@ -257,20 +257,20 @@ namespace FireflyIIINet.Model
             unchecked // Overflow is fine, just wrap
             {
                 int hashCode = 41;
-				hashCode = (hashCode * 59) + Id.GetHashCode();
-				hashCode = (hashCode * 59) + Name.GetHashCode();
-				hashCode = (hashCode * 59) + CurrencyId.GetHashCode();
-				hashCode = (hashCode * 59) + CurrencyCode.GetHashCode();
-				hashCode = (hashCode * 59) + CurrencySymbol.GetHashCode();
-				hashCode = (hashCode * 59) + CurrencyName.GetHashCode();
+				hashCode = (hashCode * 59) + (Id?.GetHashCode() ?? 0);
+				hashCode = (hashCode * 59) + (Name?.GetHashCode() ?? 0);
+				hashCode = (hashCode * 59) + (CurrencyId?.GetHashCode() ?? 0);
+				hashCode = (hashCode * 59) + (CurrencyCode?.GetHashCode() ?? 0);
+				hashCode = (hashCode * 59) + (CurrencySymbol?.GetHashCode() ?? 0);
+				hashCode = (hashCode * 59) + (CurrencyName?.GetHashCode() ?? 0);
                 hashCode = (hashCode * 59) + CurrencyDecimalPlaces.GetHashCode();
                 if (ObjectGroupId != null)
                 {
-                    hashCode = (hashCode * 59) + ObjectGroupId.GetHashCode();
+                    hashCode = (hashCode * 59) + (ObjectGroupId?.GetHashCode() ?? 0);
                 }
                 if (ObjectGroupTitle != null)
                 {
-                    hashCode = (hashCode * 59) + ObjectGroupTitle.GetHashCode();
+                    hashCode = (hashCode * 59) + (ObjectGroupTitle?.GetHashCode() ?? 0);
                 }
                 return hashCode;
             }

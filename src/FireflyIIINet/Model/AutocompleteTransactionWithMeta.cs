@@ -236,31 +236,31 @@ namespace FireflyIIINet.Model
                 int hashCode = 41;
                 if (Id != null)
                 {
-                    hashCode = (hashCode * 59) + Id.GetHashCode();
+                    hashCode = (hashCode * 59) + (Id?.GetHashCode() ?? 0);
                 }
                 if (TransactionGroupId != null)
                 {
-                    hashCode = (hashCode * 59) + TransactionGroupId.GetHashCode();
+                    hashCode = (hashCode * 59) + (TransactionGroupId?.GetHashCode() ?? 0);
                 }
                 if (Name != null)
                 {
-                    hashCode = (hashCode * 59) + Name.GetHashCode();
+                    hashCode = (hashCode * 59) + (Name?.GetHashCode() ?? 0);
                 }
                 if (Description != null)
                 {
-                    hashCode = (hashCode * 59) + Description.GetHashCode();
+                    hashCode = (hashCode * 59) + (Description?.GetHashCode() ?? 0);
                 }
                 if (Date != null)
                 {
-                    hashCode = (hashCode * 59) + Date.GetHashCode();
+                    hashCode = (hashCode * 59) + (Date?.GetHashCode() ?? 0);
                 }
                 if (CurrencyCode != null)
                 {
-                    hashCode = (hashCode * 59) + CurrencyCode.GetHashCode();
+                    hashCode = (hashCode * 59) + (CurrencyCode?.GetHashCode() ?? 0);
                 }
                 if (Amount != null)
                 {
-                    hashCode = (hashCode * 59) + Amount.GetHashCode();
+                    hashCode = (hashCode * 59) + (Amount?.GetHashCode() ?? 0);
                 }
                 return hashCode;
             }

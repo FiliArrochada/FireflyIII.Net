@@ -252,9 +252,9 @@ namespace FireflyIIINet.Model
 				hashCode = (hashCode * 59) + UpdatedAt.GetHashCode();
                 hashCode = (hashCode * 59) + Enabled.GetHashCode();
                 hashCode = (hashCode * 59) + Primary.GetHashCode();
-				hashCode = (hashCode * 59) + Code.GetHashCode();
-				hashCode = (hashCode * 59) + Name.GetHashCode();
-				hashCode = (hashCode * 59) + Symbol.GetHashCode();
+				hashCode = (hashCode * 59) + (Code?.GetHashCode() ?? 0);
+				hashCode = (hashCode * 59) + (Name?.GetHashCode() ?? 0);
+				hashCode = (hashCode * 59) + (Symbol?.GetHashCode() ?? 0);
                 hashCode = (hashCode * 59) + DecimalPlaces.GetHashCode();
                 return hashCode;
             }

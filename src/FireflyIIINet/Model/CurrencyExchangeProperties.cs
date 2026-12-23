@@ -414,17 +414,17 @@ namespace FireflyIIINet.Model
                 int hashCode = 41;
 				hashCode = (hashCode * 59) + CreatedAt.GetHashCode();
 				hashCode = (hashCode * 59) + UpdatedAt.GetHashCode();
-				hashCode = (hashCode * 59) + FromCurrencyId.GetHashCode();
-				hashCode = (hashCode * 59) + FromCurrencyName.GetHashCode();
-				hashCode = (hashCode * 59) + FromCurrencyCode.GetHashCode();
-				hashCode = (hashCode * 59) + FromCurrencySymbol.GetHashCode();
+				hashCode = (hashCode * 59) + (FromCurrencyId?.GetHashCode() ?? 0);
+				hashCode = (hashCode * 59) + (FromCurrencyName?.GetHashCode() ?? 0);
+				hashCode = (hashCode * 59) + (FromCurrencyCode?.GetHashCode() ?? 0);
+				hashCode = (hashCode * 59) + (FromCurrencySymbol?.GetHashCode() ?? 0);
                 hashCode = (hashCode * 59) + FromCurrencyDecimalPlaces.GetHashCode();
-				hashCode = (hashCode * 59) + ToCurrencyId.GetHashCode();
-				hashCode = (hashCode * 59) + ToCurrencyName.GetHashCode();
-				hashCode = (hashCode * 59) + ToCurrencyCode.GetHashCode();
-				hashCode = (hashCode * 59) + ToCurrencySymbol.GetHashCode();
+				hashCode = (hashCode * 59) + (ToCurrencyId?.GetHashCode() ?? 0);
+				hashCode = (hashCode * 59) + (ToCurrencyName?.GetHashCode() ?? 0);
+				hashCode = (hashCode * 59) + (ToCurrencyCode?.GetHashCode() ?? 0);
+				hashCode = (hashCode * 59) + (ToCurrencySymbol?.GetHashCode() ?? 0);
                 hashCode = (hashCode * 59) + ToCurrencyDecimalPlaces.GetHashCode();
-				hashCode = (hashCode * 59) + Rate.GetHashCode();
+				hashCode = (hashCode * 59) + (Rate?.GetHashCode() ?? 0);
 				hashCode = (hashCode * 59) + Date.GetHashCode();
                 return hashCode;
             }

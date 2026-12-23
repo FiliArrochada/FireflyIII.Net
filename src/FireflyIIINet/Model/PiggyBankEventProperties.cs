@@ -427,21 +427,21 @@ namespace FireflyIIINet.Model
                 int hashCode = 41;
 				hashCode = (hashCode * 59) + CreatedAt.GetHashCode();
 				hashCode = (hashCode * 59) + UpdatedAt.GetHashCode();
-				hashCode = (hashCode * 59) + Amount.GetHashCode();
-				hashCode = (hashCode * 59) + PcAmount.GetHashCode();
+				hashCode = (hashCode * 59) + (Amount?.GetHashCode() ?? 0);
+				hashCode = (hashCode * 59) + (PcAmount?.GetHashCode() ?? 0);
                 hashCode = (hashCode * 59) + ObjectHasCurrencySetting.GetHashCode();
-				hashCode = (hashCode * 59) + CurrencyId.GetHashCode();
-				hashCode = (hashCode * 59) + CurrencyName.GetHashCode();
-				hashCode = (hashCode * 59) + CurrencyCode.GetHashCode();
-				hashCode = (hashCode * 59) + CurrencySymbol.GetHashCode();
+				hashCode = (hashCode * 59) + (CurrencyId?.GetHashCode() ?? 0);
+				hashCode = (hashCode * 59) + (CurrencyName?.GetHashCode() ?? 0);
+				hashCode = (hashCode * 59) + (CurrencyCode?.GetHashCode() ?? 0);
+				hashCode = (hashCode * 59) + (CurrencySymbol?.GetHashCode() ?? 0);
                 hashCode = (hashCode * 59) + CurrencyDecimalPlaces.GetHashCode();
-				hashCode = (hashCode * 59) + PrimaryCurrencyId.GetHashCode();
-				hashCode = (hashCode * 59) + PrimaryCurrencyName.GetHashCode();
-				hashCode = (hashCode * 59) + PrimaryCurrencyCode.GetHashCode();
-				hashCode = (hashCode * 59) + PrimaryCurrencySymbol.GetHashCode();
+				hashCode = (hashCode * 59) + (PrimaryCurrencyId?.GetHashCode() ?? 0);
+				hashCode = (hashCode * 59) + (PrimaryCurrencyName?.GetHashCode() ?? 0);
+				hashCode = (hashCode * 59) + (PrimaryCurrencyCode?.GetHashCode() ?? 0);
+				hashCode = (hashCode * 59) + (PrimaryCurrencySymbol?.GetHashCode() ?? 0);
                 hashCode = (hashCode * 59) + PrimaryCurrencyDecimalPlaces.GetHashCode();
-				hashCode = (hashCode * 59) + TransactionJournalId.GetHashCode();
-				hashCode = (hashCode * 59) + TransactionGroupId.GetHashCode();
+				hashCode = (hashCode * 59) + (TransactionJournalId?.GetHashCode() ?? 0);
+				hashCode = (hashCode * 59) + (TransactionGroupId?.GetHashCode() ?? 0);
                 return hashCode;
             }
         }

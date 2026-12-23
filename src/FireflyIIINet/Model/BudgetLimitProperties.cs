@@ -569,44 +569,44 @@ namespace FireflyIIINet.Model
 				hashCode = (hashCode * 59) + UpdatedAt.GetHashCode();
 				hashCode = (hashCode * 59) + Start.GetHashCode();
 				hashCode = (hashCode * 59) + End.GetHashCode();
-				hashCode = (hashCode * 59) + BudgetId.GetHashCode();
+				hashCode = (hashCode * 59) + (BudgetId?.GetHashCode() ?? 0);
                 hashCode = (hashCode * 59) + ObjectHasCurrencySetting.GetHashCode();
-				hashCode = (hashCode * 59) + CurrencyId.GetHashCode();
-				hashCode = (hashCode * 59) + CurrencyName.GetHashCode();
-				hashCode = (hashCode * 59) + CurrencyCode.GetHashCode();
-				hashCode = (hashCode * 59) + CurrencySymbol.GetHashCode();
+				hashCode = (hashCode * 59) + (CurrencyId?.GetHashCode() ?? 0);
+				hashCode = (hashCode * 59) + (CurrencyName?.GetHashCode() ?? 0);
+				hashCode = (hashCode * 59) + (CurrencyCode?.GetHashCode() ?? 0);
+				hashCode = (hashCode * 59) + (CurrencySymbol?.GetHashCode() ?? 0);
                 hashCode = (hashCode * 59) + CurrencyDecimalPlaces.GetHashCode();
                 if (PrimaryCurrencyId != null)
                 {
-                    hashCode = (hashCode * 59) + PrimaryCurrencyId.GetHashCode();
+                    hashCode = (hashCode * 59) + (PrimaryCurrencyId?.GetHashCode() ?? 0);
                 }
                 if (PrimaryCurrencyName != null)
                 {
-                    hashCode = (hashCode * 59) + PrimaryCurrencyName.GetHashCode();
+                    hashCode = (hashCode * 59) + (PrimaryCurrencyName?.GetHashCode() ?? 0);
                 }
                 if (PrimaryCurrencyCode != null)
                 {
-                    hashCode = (hashCode * 59) + PrimaryCurrencyCode.GetHashCode();
+                    hashCode = (hashCode * 59) + (PrimaryCurrencyCode?.GetHashCode() ?? 0);
                 }
                 if (PrimaryCurrencySymbol != null)
                 {
-                    hashCode = (hashCode * 59) + PrimaryCurrencySymbol.GetHashCode();
+                    hashCode = (hashCode * 59) + (PrimaryCurrencySymbol?.GetHashCode() ?? 0);
                 }
                 hashCode = (hashCode * 59) + PrimaryCurrencyDecimalPlaces.GetHashCode();
-				hashCode = (hashCode * 59) + Amount.GetHashCode();
+				hashCode = (hashCode * 59) + (Amount?.GetHashCode() ?? 0);
                 if (PcAmount != null)
                 {
-                    hashCode = (hashCode * 59) + PcAmount.GetHashCode();
+                    hashCode = (hashCode * 59) + (PcAmount?.GetHashCode() ?? 0);
                 }
                 if (Period != null)
                 {
-                    hashCode = (hashCode * 59) + Period.GetHashCode();
+                    hashCode = (hashCode * 59) + (Period?.GetHashCode() ?? 0);
                 }
-				hashCode = (hashCode * 59) + Spent.GetHashCode();
-				hashCode = (hashCode * 59) + PcSpent.GetHashCode();
+				hashCode = (hashCode * 59) + (Spent?.GetHashCode() ?? 0);
+				hashCode = (hashCode * 59) + (PcSpent?.GetHashCode() ?? 0);
                 if (Notes != null)
                 {
-                    hashCode = (hashCode * 59) + Notes.GetHashCode();
+                    hashCode = (hashCode * 59) + (Notes?.GetHashCode() ?? 0);
                 }
                 return hashCode;
             }

@@ -189,9 +189,9 @@ namespace FireflyIIINet.Model
                 hashCode = (hashCode * 59) + FireWebhooks.GetHashCode();
                 if (GroupTitle != null)
                 {
-                    hashCode = (hashCode * 59) + GroupTitle.GetHashCode();
+                    hashCode = (hashCode * 59) + (GroupTitle?.GetHashCode() ?? 0);
                 }
-				hashCode = (hashCode * 59) + Transactions.GetHashCode();
+				hashCode = (hashCode * 59) + (Transactions?.GetHashCode() ?? 0);
                 return hashCode;
             }
         }

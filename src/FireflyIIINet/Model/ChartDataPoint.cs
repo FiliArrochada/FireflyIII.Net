@@ -125,9 +125,9 @@ namespace FireflyIIINet.Model
                 int hashCode = 41;
 				if (Key != null)
 				{
-					hashCode = (hashCode * 59) + Key.GetHashCode();
+					hashCode = (hashCode * 59) + (Key?.GetHashCode() ?? 0);
 				}
-				hashCode = (hashCode * 59) + Value.GetHashCode();
+				hashCode = (hashCode * 59) + (Value?.GetHashCode() ?? 0);
                 return hashCode;
             }
         }

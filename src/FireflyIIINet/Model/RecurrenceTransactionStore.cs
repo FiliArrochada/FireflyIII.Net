@@ -365,37 +365,37 @@ namespace FireflyIIINet.Model
             unchecked // Overflow is fine, just wrap
             {
                 int hashCode = 41;
-				hashCode = (hashCode * 59) + Description.GetHashCode();
-				hashCode = (hashCode * 59) + Amount.GetHashCode();
+				hashCode = (hashCode * 59) + (Description?.GetHashCode() ?? 0);
+				hashCode = (hashCode * 59) + (Amount?.GetHashCode() ?? 0);
                 if (ForeignAmount != null)
                 {
-                    hashCode = (hashCode * 59) + ForeignAmount.GetHashCode();
+                    hashCode = (hashCode * 59) + (ForeignAmount?.GetHashCode() ?? 0);
                 }
-				hashCode = (hashCode * 59) + CurrencyId.GetHashCode();
-				hashCode = (hashCode * 59) + CurrencyCode.GetHashCode();
+				hashCode = (hashCode * 59) + (CurrencyId?.GetHashCode() ?? 0);
+				hashCode = (hashCode * 59) + (CurrencyCode?.GetHashCode() ?? 0);
                 if (ForeignCurrencyId != null)
                 {
-                    hashCode = (hashCode * 59) + ForeignCurrencyId.GetHashCode();
+                    hashCode = (hashCode * 59) + (ForeignCurrencyId?.GetHashCode() ?? 0);
                 }
                 if (ForeignCurrencyCode != null)
                 {
-                    hashCode = (hashCode * 59) + ForeignCurrencyCode.GetHashCode();
+                    hashCode = (hashCode * 59) + (ForeignCurrencyCode?.GetHashCode() ?? 0);
                 }
-				hashCode = (hashCode * 59) + BudgetId.GetHashCode();
-				hashCode = (hashCode * 59) + CategoryId.GetHashCode();
-				hashCode = (hashCode * 59) + SourceId.GetHashCode();
-				hashCode = (hashCode * 59) + DestinationId.GetHashCode();
+				hashCode = (hashCode * 59) + (BudgetId?.GetHashCode() ?? 0);
+				hashCode = (hashCode * 59) + (CategoryId?.GetHashCode() ?? 0);
+				hashCode = (hashCode * 59) + (SourceId?.GetHashCode() ?? 0);
+				hashCode = (hashCode * 59) + (DestinationId?.GetHashCode() ?? 0);
                 if (Tags != null)
                 {
-                    hashCode = (hashCode * 59) + Tags.GetHashCode();
+                    hashCode = (hashCode * 59) + (Tags?.GetHashCode() ?? 0);
                 }
                 if (PiggyBankId != null)
                 {
-                    hashCode = (hashCode * 59) + PiggyBankId.GetHashCode();
+                    hashCode = (hashCode * 59) + (PiggyBankId?.GetHashCode() ?? 0);
                 }
                 if (BillId != null)
                 {
-                    hashCode = (hashCode * 59) + BillId.GetHashCode();
+                    hashCode = (hashCode * 59) + (BillId?.GetHashCode() ?? 0);
                 }
                 return hashCode;
             }

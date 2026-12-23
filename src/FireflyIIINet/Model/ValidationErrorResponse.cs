@@ -122,8 +122,8 @@ namespace FireflyIIINet.Model
             unchecked // Overflow is fine, just wrap
             {
                 int hashCode = 41;
-				hashCode = (hashCode * 59) + Message.GetHashCode();
-				hashCode = (hashCode * 59) + Errors.GetHashCode();
+				hashCode = (hashCode * 59) + (Message?.GetHashCode() ?? 0);
+				hashCode = (hashCode * 59) + (Errors?.GetHashCode() ?? 0);
                 return hashCode;
             }
         }

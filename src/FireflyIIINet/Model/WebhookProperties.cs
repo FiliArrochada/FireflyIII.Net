@@ -287,21 +287,21 @@ namespace FireflyIIINet.Model
 				hashCode = (hashCode * 59) + CreatedAt.GetHashCode();
 				hashCode = (hashCode * 59) + UpdatedAt.GetHashCode();
                 hashCode = (hashCode * 59) + Active.GetHashCode();
-				hashCode = (hashCode * 59) + Title.GetHashCode();
-				hashCode = (hashCode * 59) + Secret.GetHashCode();
+				hashCode = (hashCode * 59) + (Title?.GetHashCode() ?? 0);
+				hashCode = (hashCode * 59) + (Secret?.GetHashCode() ?? 0);
                 if (Triggers != null)
                 {
-                    hashCode = (hashCode * 59) + Triggers.GetHashCode();
+                    hashCode = (hashCode * 59) + (Triggers?.GetHashCode() ?? 0);
                 }
                 if (Responses != null)
                 {
-                    hashCode = (hashCode * 59) + Responses.GetHashCode();
+                    hashCode = (hashCode * 59) + (Responses?.GetHashCode() ?? 0);
                 }
                 if (Deliveries != null)
                 {
-                    hashCode = (hashCode * 59) + Deliveries.GetHashCode();
+                    hashCode = (hashCode * 59) + (Deliveries?.GetHashCode() ?? 0);
                 }
-				hashCode = (hashCode * 59) + Url.GetHashCode();
+				hashCode = (hashCode * 59) + (Url?.GetHashCode() ?? 0);
                 return hashCode;
             }
         }

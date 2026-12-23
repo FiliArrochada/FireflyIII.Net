@@ -453,25 +453,25 @@ namespace FireflyIIINet.Model
             unchecked // Overflow is fine, just wrap
             {
                 int hashCode = 41;
-				hashCode = (hashCode * 59) + Label.GetHashCode();
-				hashCode = (hashCode * 59) + CurrencyId.GetHashCode();
-				hashCode = (hashCode * 59) + CurrencyName.GetHashCode();
-				hashCode = (hashCode * 59) + CurrencyCode.GetHashCode();
-				hashCode = (hashCode * 59) + CurrencySymbol.GetHashCode();
+				hashCode = (hashCode * 59) + (Label?.GetHashCode() ?? 0);
+				hashCode = (hashCode * 59) + (CurrencyId?.GetHashCode() ?? 0);
+				hashCode = (hashCode * 59) + (CurrencyName?.GetHashCode() ?? 0);
+				hashCode = (hashCode * 59) + (CurrencyCode?.GetHashCode() ?? 0);
+				hashCode = (hashCode * 59) + (CurrencySymbol?.GetHashCode() ?? 0);
                 hashCode = (hashCode * 59) + CurrencyDecimalPlaces.GetHashCode();
-				hashCode = (hashCode * 59) + PrimaryCurrencyId.GetHashCode();
-				hashCode = (hashCode * 59) + PrimaryCurrencyName.GetHashCode();
-				hashCode = (hashCode * 59) + PrimaryCurrencyCode.GetHashCode();
-				hashCode = (hashCode * 59) + PrimaryCurrencySymbol.GetHashCode();
+				hashCode = (hashCode * 59) + (PrimaryCurrencyId?.GetHashCode() ?? 0);
+				hashCode = (hashCode * 59) + (PrimaryCurrencyName?.GetHashCode() ?? 0);
+				hashCode = (hashCode * 59) + (PrimaryCurrencyCode?.GetHashCode() ?? 0);
+				hashCode = (hashCode * 59) + (PrimaryCurrencySymbol?.GetHashCode() ?? 0);
                 hashCode = (hashCode * 59) + PrimaryCurrencyDecimalPlaces.GetHashCode();
 				hashCode = (hashCode * 59) + Date.GetHashCode();
 				hashCode = (hashCode * 59) + StartDate.GetHashCode();
 				hashCode = (hashCode * 59) + EndDate.GetHashCode();
-				hashCode = (hashCode * 59) + Type.GetHashCode();
-                hashCode = (hashCode * 59) + Period.GetHashCode();
+				hashCode = (hashCode * 59) + (Type?.GetHashCode() ?? 0);
+                hashCode = (hashCode * 59) + (Period?.GetHashCode() ?? 0);
                 hashCode = (hashCode * 59) + YAxisID.GetHashCode();
-				hashCode = (hashCode * 59) + Entries.GetHashCode();
-				hashCode = (hashCode * 59) + PcEntries.GetHashCode();
+				hashCode = (hashCode * 59) + (Entries?.GetHashCode() ?? 0);
+				hashCode = (hashCode * 59) + (PcEntries?.GetHashCode() ?? 0);
                 return hashCode;
             }
         }

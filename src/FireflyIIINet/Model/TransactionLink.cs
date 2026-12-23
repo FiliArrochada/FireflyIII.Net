@@ -241,13 +241,13 @@ namespace FireflyIIINet.Model
                 int hashCode = 41;
 				hashCode = (hashCode * 59) + CreatedAt.GetHashCode();
 				hashCode = (hashCode * 59) + UpdatedAt.GetHashCode();
-				hashCode = (hashCode * 59) + LinkTypeId.GetHashCode();
-				hashCode = (hashCode * 59) + LinkTypeName.GetHashCode();
-				hashCode = (hashCode * 59) + InwardId.GetHashCode();
-				hashCode = (hashCode * 59) + OutwardId.GetHashCode();
+				hashCode = (hashCode * 59) + (LinkTypeId?.GetHashCode() ?? 0);
+				hashCode = (hashCode * 59) + (LinkTypeName?.GetHashCode() ?? 0);
+				hashCode = (hashCode * 59) + (InwardId?.GetHashCode() ?? 0);
+				hashCode = (hashCode * 59) + (OutwardId?.GetHashCode() ?? 0);
                 if (Notes != null)
                 {
-                    hashCode = (hashCode * 59) + Notes.GetHashCode();
+                    hashCode = (hashCode * 59) + (Notes?.GetHashCode() ?? 0);
                 }
                 return hashCode;
             }

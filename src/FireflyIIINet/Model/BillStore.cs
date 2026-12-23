@@ -343,11 +343,11 @@ namespace FireflyIIINet.Model
             unchecked // Overflow is fine, just wrap
             {
                 int hashCode = 41;
-				hashCode = (hashCode * 59) + CurrencyId.GetHashCode();
-				hashCode = (hashCode * 59) + CurrencyCode.GetHashCode();
-				hashCode = (hashCode * 59) + Name.GetHashCode();
-				hashCode = (hashCode * 59) + AmountMin.GetHashCode();
-				hashCode = (hashCode * 59) + AmountMax.GetHashCode();
+				hashCode = (hashCode * 59) + (CurrencyId?.GetHashCode() ?? 0);
+				hashCode = (hashCode * 59) + (CurrencyCode?.GetHashCode() ?? 0);
+				hashCode = (hashCode * 59) + (Name?.GetHashCode() ?? 0);
+				hashCode = (hashCode * 59) + (AmountMin?.GetHashCode() ?? 0);
+				hashCode = (hashCode * 59) + (AmountMax?.GetHashCode() ?? 0);
 				hashCode = (hashCode * 59) + Date.GetHashCode();
 				hashCode = (hashCode * 59) + EndDate.GetHashCode();
 				hashCode = (hashCode * 59) + ExtensionDate.GetHashCode();
@@ -356,15 +356,15 @@ namespace FireflyIIINet.Model
                 hashCode = (hashCode * 59) + Active.GetHashCode();
                 if (Notes != null)
                 {
-                    hashCode = (hashCode * 59) + Notes.GetHashCode();
+                    hashCode = (hashCode * 59) + (Notes?.GetHashCode() ?? 0);
                 }
                 if (ObjectGroupId != null)
                 {
-                    hashCode = (hashCode * 59) + ObjectGroupId.GetHashCode();
+                    hashCode = (hashCode * 59) + (ObjectGroupId?.GetHashCode() ?? 0);
                 }
                 if (ObjectGroupTitle != null)
                 {
-                    hashCode = (hashCode * 59) + ObjectGroupTitle.GetHashCode();
+                    hashCode = (hashCode * 59) + (ObjectGroupTitle?.GetHashCode() ?? 0);
                 }
                 return hashCode;
             }

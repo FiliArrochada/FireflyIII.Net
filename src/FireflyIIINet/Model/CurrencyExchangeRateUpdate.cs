@@ -173,14 +173,14 @@ namespace FireflyIIINet.Model
             {
                 int hashCode = 41;
 				hashCode = (hashCode * 59) + Date.GetHashCode();
-				hashCode = (hashCode * 59) + Rate.GetHashCode();
+				hashCode = (hashCode * 59) + (Rate?.GetHashCode() ?? 0);
                 if (From != null)
                 {
-                    hashCode = (hashCode * 59) + From.GetHashCode();
+                    hashCode = (hashCode * 59) + (From?.GetHashCode() ?? 0);
                 }
                 if (To != null)
                 {
-                    hashCode = (hashCode * 59) + To.GetHashCode();
+                    hashCode = (hashCode * 59) + (To?.GetHashCode() ?? 0);
                 }
                 return hashCode;
             }

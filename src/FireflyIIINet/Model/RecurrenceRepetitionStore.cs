@@ -164,7 +164,7 @@ namespace FireflyIIINet.Model
             {
                 int hashCode = 41;
                 hashCode = (hashCode * 59) + Type.GetHashCode();
-				hashCode = (hashCode * 59) + Moment.GetHashCode();
+				hashCode = (hashCode * 59) + (Moment?.GetHashCode() ?? 0);
                 hashCode = (hashCode * 59) + Skip.GetHashCode();
                 hashCode = (hashCode * 59) + Weekend.GetHashCode();
                 return hashCode;

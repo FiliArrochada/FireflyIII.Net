@@ -261,7 +261,7 @@ namespace FireflyIIINet.Model
             {
                 int hashCode = 41;
                 if (this.ActualInstance != null)
-                    hashCode = hashCode * 59 + this.ActualInstance.GetHashCode();
+                    hashCode = hashCode * 59 + (this.ActualInstance?.GetHashCode() ?? 0);
                 return hashCode;
             }
         }

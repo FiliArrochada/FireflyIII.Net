@@ -224,11 +224,11 @@ namespace FireflyIIINet.Model
 				hashCode = (hashCode * 59) + UpdatedAt.GetHashCode();
                 hashCode = (hashCode * 59) + Sent.GetHashCode();
                 hashCode = (hashCode * 59) + Errored.GetHashCode();
-				hashCode = (hashCode * 59) + WebhookId.GetHashCode();
-				hashCode = (hashCode * 59) + Uuid.GetHashCode();
+				hashCode = (hashCode * 59) + (WebhookId?.GetHashCode() ?? 0);
+				hashCode = (hashCode * 59) + (Uuid?.GetHashCode() ?? 0);
                 if (Message != null)
                 {
-                    hashCode = (hashCode * 59) + Message.GetHashCode();
+                    hashCode = (hashCode * 59) + (Message?.GetHashCode() ?? 0);
                 }
                 return hashCode;
             }

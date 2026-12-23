@@ -178,7 +178,7 @@ namespace FireflyIIINet.Model
                 int hashCode = 41;
 				hashCode = (hashCode * 59) + CreatedAt.GetHashCode();
 				hashCode = (hashCode * 59) + UpdatedAt.GetHashCode();
-				hashCode = (hashCode * 59) + Title.GetHashCode();
+				hashCode = (hashCode * 59) + (Title?.GetHashCode() ?? 0);
                 hashCode = (hashCode * 59) + Order.GetHashCode();
                 return hashCode;
             }

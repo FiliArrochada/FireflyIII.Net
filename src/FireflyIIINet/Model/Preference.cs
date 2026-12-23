@@ -183,8 +183,8 @@ namespace FireflyIIINet.Model
                 int hashCode = 41;
 				hashCode = (hashCode * 59) + CreatedAt.GetHashCode();
 				hashCode = (hashCode * 59) + UpdatedAt.GetHashCode();
-				hashCode = (hashCode * 59) + Name.GetHashCode();
-				hashCode = (hashCode * 59) + Data.GetHashCode();
+				hashCode = (hashCode * 59) + (Name?.GetHashCode() ?? 0);
+				hashCode = (hashCode * 59) + (Data?.GetHashCode() ?? 0);
                 return hashCode;
             }
         }

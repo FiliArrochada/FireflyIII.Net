@@ -270,28 +270,28 @@ namespace FireflyIIINet.Model
             unchecked // Overflow is fine, just wrap
             {
                 int hashCode = 41;
-				hashCode = (hashCode * 59) + Name.GetHashCode();
-                hashCode = (hashCode * 59) + Active.GetHashCode();
-                hashCode = (hashCode * 59) + Order.GetHashCode();
+				hashCode = (hashCode * 59) + (Name?.GetHashCode() ?? 0);
+                hashCode = (hashCode * 59) + (Active?.GetHashCode() ?? 0);
+                hashCode = (hashCode * 59) + (Order?.GetHashCode() ?? 0);
                 if (Notes != null)
                 {
-                    hashCode = (hashCode * 59) + Notes.GetHashCode();
+                    hashCode = (hashCode * 59) + (Notes?.GetHashCode() ?? 0);
                 }
-                hashCode = (hashCode * 59) + AutoBudgetType.GetHashCode();
+                hashCode = (hashCode * 59) + (AutoBudgetType?.GetHashCode() ?? 0);
                 if (AutoBudgetCurrencyId != null)
                 {
-                    hashCode = (hashCode * 59) + AutoBudgetCurrencyId.GetHashCode();
+                    hashCode = (hashCode * 59) + (AutoBudgetCurrencyId?.GetHashCode() ?? 0);
                 }
                 if (AutoBudgetCurrencyCode != null)
                 {
-                    hashCode = (hashCode * 59) + AutoBudgetCurrencyCode.GetHashCode();
+                    hashCode = (hashCode * 59) + (AutoBudgetCurrencyCode?.GetHashCode() ?? 0);
                 }
                 if (AutoBudgetAmount != null)
                 {
-                    hashCode = (hashCode * 59) + AutoBudgetAmount.GetHashCode();
+                    hashCode = (hashCode * 59) + (AutoBudgetAmount?.GetHashCode() ?? 0);
                 }
-                hashCode = (hashCode * 59) + AutoBudgetPeriod.GetHashCode();
-                hashCode = (hashCode * 59) + FireWebhooks.GetHashCode();
+                hashCode = (hashCode * 59) + (AutoBudgetPeriod?.GetHashCode() ?? 0);
+                hashCode = (hashCode * 59) + (FireWebhooks?.GetHashCode() ?? 0);
                 return hashCode;
             }
         }

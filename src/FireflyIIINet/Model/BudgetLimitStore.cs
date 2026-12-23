@@ -269,19 +269,19 @@ namespace FireflyIIINet.Model
             unchecked // Overflow is fine, just wrap
             {
                 int hashCode = 41;
-				hashCode = (hashCode * 59) + CurrencyId.GetHashCode();
-				hashCode = (hashCode * 59) + CurrencyCode.GetHashCode();
-				hashCode = (hashCode * 59) + BudgetId.GetHashCode();
+				hashCode = (hashCode * 59) + (CurrencyId?.GetHashCode() ?? 0);
+				hashCode = (hashCode * 59) + (CurrencyCode?.GetHashCode() ?? 0);
+				hashCode = (hashCode * 59) + (BudgetId?.GetHashCode() ?? 0);
 				hashCode = (hashCode * 59) + Start.GetHashCode();
                 if (Period != null)
                 {
-                    hashCode = (hashCode * 59) + Period.GetHashCode();
+                    hashCode = (hashCode * 59) + (Period?.GetHashCode() ?? 0);
                 }
 				hashCode = (hashCode * 59) + End.GetHashCode();
-				hashCode = (hashCode * 59) + Amount.GetHashCode();
+				hashCode = (hashCode * 59) + (Amount?.GetHashCode() ?? 0);
                 if (Notes != null)
                 {
-                    hashCode = (hashCode * 59) + Notes.GetHashCode();
+                    hashCode = (hashCode * 59) + (Notes?.GetHashCode() ?? 0);
                 }
                 hashCode = (hashCode * 59) + FireWebhooks.GetHashCode();
                 return hashCode;

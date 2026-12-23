@@ -186,13 +186,13 @@ namespace FireflyIIINet.Model
             unchecked // Overflow is fine, just wrap
             {
                 int hashCode = 41;
-				hashCode = (hashCode * 59) + Filename.GetHashCode();
+				hashCode = (hashCode * 59) + (Filename?.GetHashCode() ?? 0);
                 hashCode = (hashCode * 59) + AttachableType.GetHashCode();
-				hashCode = (hashCode * 59) + AttachableId.GetHashCode();
-				hashCode = (hashCode * 59) + Title.GetHashCode();
+				hashCode = (hashCode * 59) + (AttachableId?.GetHashCode() ?? 0);
+				hashCode = (hashCode * 59) + (Title?.GetHashCode() ?? 0);
                 if (Notes != null)
                 {
-                    hashCode = (hashCode * 59) + Notes.GetHashCode();
+                    hashCode = (hashCode * 59) + (Notes?.GetHashCode() ?? 0);
                 }
                 return hashCode;
             }

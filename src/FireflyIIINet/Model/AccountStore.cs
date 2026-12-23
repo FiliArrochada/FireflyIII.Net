@@ -507,59 +507,59 @@ namespace FireflyIIINet.Model
             unchecked // Overflow is fine, just wrap
             {
                 int hashCode = 41;
-				hashCode = (hashCode * 59) + Name.GetHashCode();
+				hashCode = (hashCode * 59) + (Name?.GetHashCode() ?? 0);
                 hashCode = (hashCode * 59) + Type.GetHashCode();
                 if (Iban != null)
                 {
-                    hashCode = (hashCode * 59) + Iban.GetHashCode();
+                    hashCode = (hashCode * 59) + (Iban?.GetHashCode() ?? 0);
                 }
                 if (Bic != null)
                 {
-                    hashCode = (hashCode * 59) + Bic.GetHashCode();
+                    hashCode = (hashCode * 59) + (Bic?.GetHashCode() ?? 0);
                 }
                 if (AccountNumber != null)
                 {
-                    hashCode = (hashCode * 59) + AccountNumber.GetHashCode();
+                    hashCode = (hashCode * 59) + (AccountNumber?.GetHashCode() ?? 0);
                 }
-				hashCode = (hashCode * 59) + OpeningBalance.GetHashCode();
+				hashCode = (hashCode * 59) + (OpeningBalance?.GetHashCode() ?? 0);
                 if (OpeningBalanceDate != null)
                 {
-                    hashCode = (hashCode * 59) + OpeningBalanceDate.GetHashCode();
+                    hashCode = (hashCode * 59) + (OpeningBalanceDate?.GetHashCode() ?? 0);
                 }
-				hashCode = (hashCode * 59) + VirtualBalance.GetHashCode();
-				hashCode = (hashCode * 59) + CurrencyId.GetHashCode();
-				hashCode = (hashCode * 59) + CurrencyCode.GetHashCode();
+				hashCode = (hashCode * 59) + (VirtualBalance?.GetHashCode() ?? 0);
+				hashCode = (hashCode * 59) + (CurrencyId?.GetHashCode() ?? 0);
+				hashCode = (hashCode * 59) + (CurrencyCode?.GetHashCode() ?? 0);
                 hashCode = (hashCode * 59) + Active.GetHashCode();
                 hashCode = (hashCode * 59) + Order.GetHashCode();
                 hashCode = (hashCode * 59) + IncludeNetWorth.GetHashCode();
-                hashCode = (hashCode * 59) + AccountRole.GetHashCode();
-                hashCode = (hashCode * 59) + CreditCardTypeProperty.GetHashCode();
+                hashCode = (hashCode * 59) + (AccountRole?.GetHashCode() ?? 0);
+                hashCode = (hashCode * 59) + (CreditCardTypeProperty?.GetHashCode() ?? 0);
                 if (MonthlyPaymentDate != null)
                 {
-                    hashCode = (hashCode * 59) + MonthlyPaymentDate.GetHashCode();
+                    hashCode = (hashCode * 59) + (MonthlyPaymentDate?.GetHashCode() ?? 0);
                 }
-                hashCode = (hashCode * 59) + LiabilityTypeProperty.GetHashCode();
-                hashCode = (hashCode * 59) + LiabilityDirectionProperty.GetHashCode();
+                hashCode = (hashCode * 59) + (LiabilityTypeProperty?.GetHashCode() ?? 0);
+                hashCode = (hashCode * 59) + (LiabilityDirectionProperty?.GetHashCode() ?? 0);
                 if (Interest != null)
                 {
-                    hashCode = (hashCode * 59) + Interest.GetHashCode();
+                    hashCode = (hashCode * 59) + (Interest?.GetHashCode() ?? 0);
                 }
-                hashCode = (hashCode * 59) + InterestPeriodProperty.GetHashCode();
+                hashCode = (hashCode * 59) + (InterestPeriodProperty?.GetHashCode() ?? 0);
                 if (Notes != null)
                 {
-                    hashCode = (hashCode * 59) + Notes.GetHashCode();
+                    hashCode = (hashCode * 59) + (Notes?.GetHashCode() ?? 0);
                 }
                 if (Latitude != null)
                 {
-                    hashCode = (hashCode * 59) + Latitude.GetHashCode();
+                    hashCode = (hashCode * 59) + (Latitude?.GetHashCode() ?? 0);
                 }
                 if (Longitude != null)
                 {
-                    hashCode = (hashCode * 59) + Longitude.GetHashCode();
+                    hashCode = (hashCode * 59) + (Longitude?.GetHashCode() ?? 0);
                 }
                 if (ZoomLevel != null)
                 {
-                    hashCode = (hashCode * 59) + ZoomLevel.GetHashCode();
+                    hashCode = (hashCode * 59) + (ZoomLevel?.GetHashCode() ?? 0);
                 }
                 return hashCode;
             }

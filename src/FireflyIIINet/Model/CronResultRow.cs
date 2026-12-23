@@ -182,23 +182,23 @@ namespace FireflyIIINet.Model
                 int hashCode = 41;
                 if (JobFired != null)
                 {
-                    hashCode = (hashCode * 59) + JobFired.GetHashCode();
+                    hashCode = (hashCode * 59) + (JobFired?.GetHashCode() ?? 0);
                 }
                 if (JobSucceeded != null)
                 {
-                    hashCode = (hashCode * 59) + JobSucceeded.GetHashCode();
+                    hashCode = (hashCode * 59) + (JobSucceeded?.GetHashCode() ?? 0);
                 }
                 if (JobErrored != null)
                 {
-                    hashCode = (hashCode * 59) + JobErrored.GetHashCode();
+                    hashCode = (hashCode * 59) + (JobErrored?.GetHashCode() ?? 0);
                 }
                 if (Message != null)
                 {
-                    hashCode = (hashCode * 59) + Message.GetHashCode();
+                    hashCode = (hashCode * 59) + (Message?.GetHashCode() ?? 0);
                 }
                 if (User != null)
                 {
-                    hashCode = (hashCode * 59) + User.GetHashCode();
+                    hashCode = (hashCode * 59) + (User?.GetHashCode() ?? 0);
                 }
                 return hashCode;
             }

@@ -279,17 +279,17 @@ namespace FireflyIIINet.Model
             unchecked // Overflow is fine, just wrap
             {
                 int hashCode = 41;
-				hashCode = (hashCode * 59) + Type.GetHashCode();
+				hashCode = (hashCode * 59) + (Type?.GetHashCode() ?? 0);
                 if (TransactionGroupId != null)
                 {
-                    hashCode = (hashCode * 59) + TransactionGroupId.GetHashCode();
+                    hashCode = (hashCode * 59) + (TransactionGroupId?.GetHashCode() ?? 0);
                 }
-				hashCode = (hashCode * 59) + CurrencyId.GetHashCode();
-				hashCode = (hashCode * 59) + CurrencyName.GetHashCode();
-				hashCode = (hashCode * 59) + CurrencyCode.GetHashCode();
-				hashCode = (hashCode * 59) + CurrencySymbol.GetHashCode();
+				hashCode = (hashCode * 59) + (CurrencyId?.GetHashCode() ?? 0);
+				hashCode = (hashCode * 59) + (CurrencyName?.GetHashCode() ?? 0);
+				hashCode = (hashCode * 59) + (CurrencyCode?.GetHashCode() ?? 0);
+				hashCode = (hashCode * 59) + (CurrencySymbol?.GetHashCode() ?? 0);
                 hashCode = (hashCode * 59) + CurrencyDecimalPlaces.GetHashCode();
-				hashCode = (hashCode * 59) + AccountBalances.GetHashCode();
+				hashCode = (hashCode * 59) + (AccountBalances?.GetHashCode() ?? 0);
                 return hashCode;
             }
         }

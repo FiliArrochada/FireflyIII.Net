@@ -197,7 +197,7 @@ namespace FireflyIIINet.Model
             {
                 int hashCode = 41;
                 hashCode = (hashCode * 59) + Type.GetHashCode();
-				hashCode = (hashCode * 59) + Value.GetHashCode();
+				hashCode = (hashCode * 59) + (Value?.GetHashCode() ?? 0);
                 hashCode = (hashCode * 59) + Order.GetHashCode();
                 hashCode = (hashCode * 59) + Active.GetHashCode();
                 hashCode = (hashCode * 59) + StopProcessing.GetHashCode();

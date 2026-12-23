@@ -181,23 +181,23 @@ namespace FireflyIIINet.Model
                 int hashCode = 41;
                 if (RecurringTransactions != null)
                 {
-                    hashCode = (hashCode * 59) + RecurringTransactions.GetHashCode();
+                    hashCode = (hashCode * 59) + (RecurringTransactions?.GetHashCode() ?? 0);
                 }
                 if (AutoBudgets != null)
                 {
-                    hashCode = (hashCode * 59) + AutoBudgets.GetHashCode();
+                    hashCode = (hashCode * 59) + (AutoBudgets?.GetHashCode() ?? 0);
                 }
                 if (ExchangeRates != null)
                 {
-                    hashCode = (hashCode * 59) + ExchangeRates.GetHashCode();
+                    hashCode = (hashCode * 59) + (ExchangeRates?.GetHashCode() ?? 0);
                 }
                 if (BillNotifications != null)
                 {
-                    hashCode = (hashCode * 59) + BillNotifications.GetHashCode();
+                    hashCode = (hashCode * 59) + (BillNotifications?.GetHashCode() ?? 0);
                 }
                 if (Webhooks != null)
                 {
-                    hashCode = (hashCode * 59) + Webhooks.GetHashCode();
+                    hashCode = (hashCode * 59) + (Webhooks?.GetHashCode() ?? 0);
                 }
                 return hashCode;
             }

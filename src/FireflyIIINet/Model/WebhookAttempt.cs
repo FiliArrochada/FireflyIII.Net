@@ -210,18 +210,18 @@ namespace FireflyIIINet.Model
                 int hashCode = 41;
 				hashCode = (hashCode * 59) + CreatedAt.GetHashCode();
 				hashCode = (hashCode * 59) + UpdatedAt.GetHashCode();
-				hashCode = (hashCode * 59) + WebhookMessageId.GetHashCode();
+				hashCode = (hashCode * 59) + (WebhookMessageId?.GetHashCode() ?? 0);
                 if (StatusCode != null)
                 {
-                    hashCode = (hashCode * 59) + StatusCode.GetHashCode();
+                    hashCode = (hashCode * 59) + (StatusCode?.GetHashCode() ?? 0);
                 }
                 if (Logs != null)
                 {
-                    hashCode = (hashCode * 59) + Logs.GetHashCode();
+                    hashCode = (hashCode * 59) + (Logs?.GetHashCode() ?? 0);
                 }
                 if (Response != null)
                 {
-                    hashCode = (hashCode * 59) + Response.GetHashCode();
+                    hashCode = (hashCode * 59) + (Response?.GetHashCode() ?? 0);
                 }
                 return hashCode;
             }

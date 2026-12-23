@@ -211,10 +211,10 @@ namespace FireflyIIINet.Model
                 int hashCode = 41;
 				hashCode = (hashCode * 59) + CreatedAt.GetHashCode();
 				hashCode = (hashCode * 59) + UpdatedAt.GetHashCode();
-				hashCode = (hashCode * 59) + Email.GetHashCode();
+				hashCode = (hashCode * 59) + (Email?.GetHashCode() ?? 0);
                 hashCode = (hashCode * 59) + Blocked.GetHashCode();
-                hashCode = (hashCode * 59) + BlockedCode.GetHashCode();
-                hashCode = (hashCode * 59) + Role.GetHashCode();
+                hashCode = (hashCode * 59) + (BlockedCode?.GetHashCode() ?? 0);
+                hashCode = (hashCode * 59) + (Role?.GetHashCode() ?? 0);
                 return hashCode;
             }
         }

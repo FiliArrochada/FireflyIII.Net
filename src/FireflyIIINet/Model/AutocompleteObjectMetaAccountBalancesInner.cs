@@ -360,17 +360,17 @@ namespace FireflyIIINet.Model
             unchecked // Overflow is fine, just wrap
             {
                 int hashCode = 41;
-				hashCode = (hashCode * 59) + NativeAmount.GetHashCode();
-				hashCode = (hashCode * 59) + Amount.GetHashCode();
-				hashCode = (hashCode * 59) + CurrencyId.GetHashCode();
-				hashCode = (hashCode * 59) + CurrencyName.GetHashCode();
-				hashCode = (hashCode * 59) + CurrencyCode.GetHashCode();
-				hashCode = (hashCode * 59) + CurrencySymbol.GetHashCode();
+				hashCode = (hashCode * 59) + (NativeAmount?.GetHashCode() ?? 0);
+				hashCode = (hashCode * 59) + (Amount?.GetHashCode() ?? 0);
+				hashCode = (hashCode * 59) + (CurrencyId?.GetHashCode() ?? 0);
+				hashCode = (hashCode * 59) + (CurrencyName?.GetHashCode() ?? 0);
+				hashCode = (hashCode * 59) + (CurrencyCode?.GetHashCode() ?? 0);
+				hashCode = (hashCode * 59) + (CurrencySymbol?.GetHashCode() ?? 0);
                 hashCode = (hashCode * 59) + CurrencyDecimalPlaces.GetHashCode();
-				hashCode = (hashCode * 59) + NativeCurrencyId.GetHashCode();
-				hashCode = (hashCode * 59) + NativeCurrencyName.GetHashCode();
-				hashCode = (hashCode * 59) + NativeCurrencyCode.GetHashCode();
-				hashCode = (hashCode * 59) + NativeCurrencySymbol.GetHashCode();
+				hashCode = (hashCode * 59) + (NativeCurrencyId?.GetHashCode() ?? 0);
+				hashCode = (hashCode * 59) + (NativeCurrencyName?.GetHashCode() ?? 0);
+				hashCode = (hashCode * 59) + (NativeCurrencyCode?.GetHashCode() ?? 0);
+				hashCode = (hashCode * 59) + (NativeCurrencySymbol?.GetHashCode() ?? 0);
                 hashCode = (hashCode * 59) + NativeCurrencyDecimalPlaces.GetHashCode();
                 return hashCode;
             }

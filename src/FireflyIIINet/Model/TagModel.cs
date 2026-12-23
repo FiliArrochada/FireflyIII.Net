@@ -254,26 +254,26 @@ namespace FireflyIIINet.Model
                 int hashCode = 41;
 				hashCode = (hashCode * 59) + CreatedAt.GetHashCode();
 				hashCode = (hashCode * 59) + UpdatedAt.GetHashCode();
-				hashCode = (hashCode * 59) + Tag.GetHashCode();
+				hashCode = (hashCode * 59) + (Tag?.GetHashCode() ?? 0);
                 if (Date != null)
                 {
-                    hashCode = (hashCode * 59) + Date.GetHashCode();
+                    hashCode = (hashCode * 59) + (Date?.GetHashCode() ?? 0);
                 }
                 if (Description != null)
                 {
-                    hashCode = (hashCode * 59) + Description.GetHashCode();
+                    hashCode = (hashCode * 59) + (Description?.GetHashCode() ?? 0);
                 }
                 if (Latitude != null)
                 {
-                    hashCode = (hashCode * 59) + Latitude.GetHashCode();
+                    hashCode = (hashCode * 59) + (Latitude?.GetHashCode() ?? 0);
                 }
                 if (Longitude != null)
                 {
-                    hashCode = (hashCode * 59) + Longitude.GetHashCode();
+                    hashCode = (hashCode * 59) + (Longitude?.GetHashCode() ?? 0);
                 }
                 if (ZoomLevel != null)
                 {
-                    hashCode = (hashCode * 59) + ZoomLevel.GetHashCode();
+                    hashCode = (hashCode * 59) + (ZoomLevel?.GetHashCode() ?? 0);
                 }
                 return hashCode;
             }

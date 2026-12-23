@@ -176,15 +176,15 @@ namespace FireflyIIINet.Model
             unchecked // Overflow is fine, just wrap
             {
                 int hashCode = 41;
-				hashCode = (hashCode * 59) + AccountId.GetHashCode();
-				hashCode = (hashCode * 59) + Name.GetHashCode();
+				hashCode = (hashCode * 59) + (AccountId?.GetHashCode() ?? 0);
+				hashCode = (hashCode * 59) + (Name?.GetHashCode() ?? 0);
                 if (CurrentAmount != null)
                 {
-                    hashCode = (hashCode * 59) + CurrentAmount.GetHashCode();
+                    hashCode = (hashCode * 59) + (CurrentAmount?.GetHashCode() ?? 0);
                 }
                 if (PcCurrentAmount != null)
                 {
-                    hashCode = (hashCode * 59) + PcCurrentAmount.GetHashCode();
+                    hashCode = (hashCode * 59) + (PcCurrentAmount?.GetHashCode() ?? 0);
                 }
                 return hashCode;
             }

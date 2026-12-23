@@ -146,7 +146,7 @@ namespace FireflyIIINet.Model
             {
                 int hashCode = 41;
                 hashCode = (hashCode * 59) + Title.GetHashCode();
-				hashCode = (hashCode * 59) + Value.GetHashCode();
+				hashCode = (hashCode * 59) + (Value?.GetHashCode() ?? 0);
                 hashCode = (hashCode * 59) + Editable.GetHashCode();
                 return hashCode;
             }

@@ -275,25 +275,25 @@ namespace FireflyIIINet.Model
             unchecked // Overflow is fine, just wrap
             {
                 int hashCode = 41;
-				hashCode = (hashCode * 59) + Title.GetHashCode();
-				hashCode = (hashCode * 59) + Description.GetHashCode();
+				hashCode = (hashCode * 59) + (Title?.GetHashCode() ?? 0);
+				hashCode = (hashCode * 59) + (Description?.GetHashCode() ?? 0);
 				hashCode = (hashCode * 59) + FirstDate.GetHashCode();
                 if (RepeatUntil != null)
                 {
-                    hashCode = (hashCode * 59) + RepeatUntil.GetHashCode();
+                    hashCode = (hashCode * 59) + (RepeatUntil?.GetHashCode() ?? 0);
                 }
                 if (NrOfRepetitions != null)
                 {
-                    hashCode = (hashCode * 59) + NrOfRepetitions.GetHashCode();
+                    hashCode = (hashCode * 59) + (NrOfRepetitions?.GetHashCode() ?? 0);
                 }
-                hashCode = (hashCode * 59) + ApplyRules.GetHashCode();
-                hashCode = (hashCode * 59) + Active.GetHashCode();
+                hashCode = (hashCode * 59) + (ApplyRules?.GetHashCode() ?? 0);
+                hashCode = (hashCode * 59) + (Active?.GetHashCode() ?? 0);
                 if (Notes != null)
                 {
-                    hashCode = (hashCode * 59) + Notes.GetHashCode();
+                    hashCode = (hashCode * 59) + (Notes?.GetHashCode() ?? 0);
                 }
-				hashCode = (hashCode * 59) + Repetitions.GetHashCode();
-				hashCode = (hashCode * 59) + Transactions.GetHashCode();
+				hashCode = (hashCode * 59) + (Repetitions?.GetHashCode() ?? 0);
+				hashCode = (hashCode * 59) + (Transactions?.GetHashCode() ?? 0);
                 return hashCode;
             }
         }

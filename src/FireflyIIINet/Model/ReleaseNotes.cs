@@ -148,15 +148,15 @@ namespace FireflyIIINet.Model
                 int hashCode = 41;
                 if (Version != null)
                 {
-                    hashCode = (hashCode * 59) + Version.GetHashCode();
+                    hashCode = (hashCode * 59) + (Version?.GetHashCode() ?? 0);
                 }
                 if (ReleaseNotesHtml != null)
                 {
-                    hashCode = (hashCode * 59) + ReleaseNotesHtml.GetHashCode();
+                    hashCode = (hashCode * 59) + (ReleaseNotesHtml?.GetHashCode() ?? 0);
                 }
                 if (ReleaseNotesMarkdown != null)
                 {
-                    hashCode = (hashCode * 59) + ReleaseNotesMarkdown.GetHashCode();
+                    hashCode = (hashCode * 59) + (ReleaseNotesMarkdown?.GetHashCode() ?? 0);
                 }
                 return hashCode;
             }

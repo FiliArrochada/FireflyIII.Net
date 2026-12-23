@@ -183,12 +183,12 @@ namespace FireflyIIINet.Model
             unchecked // Overflow is fine, just wrap
             {
                 int hashCode = 41;
-				hashCode = (hashCode * 59) + UserId.GetHashCode();
-				hashCode = (hashCode * 59) + UserEmail.GetHashCode();
+				hashCode = (hashCode * 59) + (UserId?.GetHashCode() ?? 0);
+				hashCode = (hashCode * 59) + (UserEmail?.GetHashCode() ?? 0);
                 hashCode = (hashCode * 59) + You.GetHashCode();
                 if (Roles != null)
                 {
-                    hashCode = (hashCode * 59) + Roles.GetHashCode();
+                    hashCode = (hashCode * 59) + (Roles?.GetHashCode() ?? 0);
                 }
                 return hashCode;
             }

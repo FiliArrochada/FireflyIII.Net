@@ -343,21 +343,21 @@ namespace FireflyIIINet.Model
 				hashCode = (hashCode * 59) + CreatedAt.GetHashCode();
 				hashCode = (hashCode * 59) + UpdatedAt.GetHashCode();
                 hashCode = (hashCode * 59) + AttachableType.GetHashCode();
-				hashCode = (hashCode * 59) + AttachableId.GetHashCode();
-				hashCode = (hashCode * 59) + Md5.GetHashCode();
+				hashCode = (hashCode * 59) + (AttachableId?.GetHashCode() ?? 0);
+				hashCode = (hashCode * 59) + (Md5?.GetHashCode() ?? 0);
                 if (Hash != null)
                 {
-                    hashCode = (hashCode * 59) + Hash.GetHashCode();
+                    hashCode = (hashCode * 59) + (Hash?.GetHashCode() ?? 0);
                 }
-				hashCode = (hashCode * 59) + Filename.GetHashCode();
-				hashCode = (hashCode * 59) + DownloadUrl.GetHashCode();
-				hashCode = (hashCode * 59) + UploadUrl.GetHashCode();
-				hashCode = (hashCode * 59) + Title.GetHashCode();
+				hashCode = (hashCode * 59) + (Filename?.GetHashCode() ?? 0);
+				hashCode = (hashCode * 59) + (DownloadUrl?.GetHashCode() ?? 0);
+				hashCode = (hashCode * 59) + (UploadUrl?.GetHashCode() ?? 0);
+				hashCode = (hashCode * 59) + (Title?.GetHashCode() ?? 0);
                 if (Notes != null)
                 {
-                    hashCode = (hashCode * 59) + Notes.GetHashCode();
+                    hashCode = (hashCode * 59) + (Notes?.GetHashCode() ?? 0);
                 }
-				hashCode = (hashCode * 59) + Mime.GetHashCode();
+				hashCode = (hashCode * 59) + (Mime?.GetHashCode() ?? 0);
                 hashCode = (hashCode * 59) + Size.GetHashCode();
                 return hashCode;
             }

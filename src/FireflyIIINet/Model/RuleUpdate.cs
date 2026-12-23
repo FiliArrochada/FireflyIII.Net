@@ -261,16 +261,16 @@ namespace FireflyIIINet.Model
             unchecked // Overflow is fine, just wrap
             {
                 int hashCode = 41;
-				hashCode = (hashCode * 59) + Title.GetHashCode();
-				hashCode = (hashCode * 59) + Description.GetHashCode();
-				hashCode = (hashCode * 59) + RuleGroupId.GetHashCode();
-                hashCode = (hashCode * 59) + Order.GetHashCode();
-                hashCode = (hashCode * 59) + Trigger.GetHashCode();
-                hashCode = (hashCode * 59) + Active.GetHashCode();
-                hashCode = (hashCode * 59) + Strict.GetHashCode();
-                hashCode = (hashCode * 59) + StopProcessing.GetHashCode();
-				hashCode = (hashCode * 59) + Triggers.GetHashCode();
-				hashCode = (hashCode * 59) + Actions.GetHashCode();
+				hashCode = (hashCode * 59) + (Title?.GetHashCode() ?? 0);
+				hashCode = (hashCode * 59) + (Description?.GetHashCode() ?? 0);
+				hashCode = (hashCode * 59) + (RuleGroupId?.GetHashCode() ?? 0);
+                hashCode = (hashCode * 59) + (Order?.GetHashCode() ?? 0);
+                hashCode = (hashCode * 59) + (Trigger?.GetHashCode() ?? 0);
+                hashCode = (hashCode * 59) + (Active?.GetHashCode() ?? 0);
+                hashCode = (hashCode * 59) + (Strict?.GetHashCode() ?? 0);
+                hashCode = (hashCode * 59) + (StopProcessing?.GetHashCode() ?? 0);
+				hashCode = (hashCode * 59) + (Triggers?.GetHashCode() ?? 0);
+				hashCode = (hashCode * 59) + (Actions?.GetHashCode() ?? 0);
                 return hashCode;
             }
         }

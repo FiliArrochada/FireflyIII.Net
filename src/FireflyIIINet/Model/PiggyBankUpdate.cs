@@ -365,43 +365,43 @@ namespace FireflyIIINet.Model
             unchecked // Overflow is fine, just wrap
             {
                 int hashCode = 41;
-				hashCode = (hashCode * 59) + Name.GetHashCode();
+				hashCode = (hashCode * 59) + (Name?.GetHashCode() ?? 0);
                 if (Accounts != null)
                 {
-                    hashCode = (hashCode * 59) + Accounts.GetHashCode();
+                    hashCode = (hashCode * 59) + (Accounts?.GetHashCode() ?? 0);
                 }
-				hashCode = (hashCode * 59) + CurrencyId.GetHashCode();
-				hashCode = (hashCode * 59) + CurrencyCode.GetHashCode();
+				hashCode = (hashCode * 59) + (CurrencyId?.GetHashCode() ?? 0);
+				hashCode = (hashCode * 59) + (CurrencyCode?.GetHashCode() ?? 0);
                 if (TargetAmount != null)
                 {
-                    hashCode = (hashCode * 59) + TargetAmount.GetHashCode();
+                    hashCode = (hashCode * 59) + (TargetAmount?.GetHashCode() ?? 0);
                 }
 				hashCode = (hashCode * 59) + StartDate.GetHashCode();
                 if (TargetDate != null)
                 {
-                    hashCode = (hashCode * 59) + TargetDate.GetHashCode();
+                    hashCode = (hashCode * 59) + (TargetDate?.GetHashCode() ?? 0);
                 }
-                hashCode = (hashCode * 59) + Order.GetHashCode();
+                hashCode = (hashCode * 59) + (Order?.GetHashCode() ?? 0);
                 hashCode = (hashCode * 59) + Active.GetHashCode();
                 if (Notes != null)
                 {
-                    hashCode = (hashCode * 59) + Notes.GetHashCode();
+                    hashCode = (hashCode * 59) + (Notes?.GetHashCode() ?? 0);
                 }
                 if (ObjectGroupId != null)
                 {
-                    hashCode = (hashCode * 59) + ObjectGroupId.GetHashCode();
+                    hashCode = (hashCode * 59) + (ObjectGroupId?.GetHashCode() ?? 0);
                 }
                 if (ObjectGroupTitle != null)
                 {
-                    hashCode = (hashCode * 59) + ObjectGroupTitle.GetHashCode();
+                    hashCode = (hashCode * 59) + (ObjectGroupTitle?.GetHashCode() ?? 0);
                 }
                 if (TransactionCurrencyId != null)
                 {
-                    hashCode = (hashCode * 59) + TransactionCurrencyId.GetHashCode();
+                    hashCode = (hashCode * 59) + (TransactionCurrencyId?.GetHashCode() ?? 0);
                 }
                 if (TransactionCurrencyCode != null)
                 {
-                    hashCode = (hashCode * 59) + TransactionCurrencyCode.GetHashCode();
+                    hashCode = (hashCode * 59) + (TransactionCurrencyCode?.GetHashCode() ?? 0);
                 }
                 return hashCode;
             }

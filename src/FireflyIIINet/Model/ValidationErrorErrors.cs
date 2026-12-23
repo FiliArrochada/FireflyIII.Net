@@ -295,23 +295,23 @@ namespace FireflyIIINet.Model
             unchecked // Overflow is fine, just wrap
             {
                 int hashCode = 41;
-				hashCode = (hashCode * 59) + Email.GetHashCode();
-				hashCode = (hashCode * 59) + Blocked.GetHashCode();
-				hashCode = (hashCode * 59) + Role.GetHashCode();
-				hashCode = (hashCode * 59) + BlockedCode.GetHashCode();
-				hashCode = (hashCode * 59) + Name.GetHashCode();
-				hashCode = (hashCode * 59) + Type.GetHashCode();
-				hashCode = (hashCode * 59) + Iban.GetHashCode();
-				hashCode = (hashCode * 59) + Start.GetHashCode();
-				hashCode = (hashCode * 59) + End.GetHashCode();
-				hashCode = (hashCode * 59) + Date.GetHashCode();
+				hashCode = (hashCode * 59) + (Email?.GetHashCode() ?? 0);
+				hashCode = (hashCode * 59) + (Blocked?.GetHashCode() ?? 0);
+				hashCode = (hashCode * 59) + (Role?.GetHashCode() ?? 0);
+				hashCode = (hashCode * 59) + (BlockedCode?.GetHashCode() ?? 0);
+				hashCode = (hashCode * 59) + (Name?.GetHashCode() ?? 0);
+				hashCode = (hashCode * 59) + (Type?.GetHashCode() ?? 0);
+				hashCode = (hashCode * 59) + (Iban?.GetHashCode() ?? 0);
+				hashCode = (hashCode * 59) + (Start?.GetHashCode() ?? 0);
+				hashCode = (hashCode * 59) + (End?.GetHashCode() ?? 0);
+				hashCode = (hashCode * 59) + (Date?.GetHashCode() ?? 0);
                 if (Force != null)
                 {
-                    hashCode = (hashCode * 59) + Force.GetHashCode();
+                    hashCode = (hashCode * 59) + (Force?.GetHashCode() ?? 0);
                 }
                 if (Field != null)
                 {
-                    hashCode = (hashCode * 59) + Field.GetHashCode();
+                    hashCode = (hashCode * 59) + (Field?.GetHashCode() ?? 0);
                 }
                 return hashCode;
             }

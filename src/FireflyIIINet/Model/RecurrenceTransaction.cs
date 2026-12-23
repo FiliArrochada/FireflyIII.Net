@@ -860,92 +860,92 @@ namespace FireflyIIINet.Model
             unchecked // Overflow is fine, just wrap
             {
                 int hashCode = 41;
-				hashCode = (hashCode * 59) + Description.GetHashCode();
+				hashCode = (hashCode * 59) + (Description?.GetHashCode() ?? 0);
                 hashCode = (hashCode * 59) + ObjectHasCurrencySetting.GetHashCode();
-				hashCode = (hashCode * 59) + Amount.GetHashCode();
-				hashCode = (hashCode * 59) + PcAmount.GetHashCode();
+				hashCode = (hashCode * 59) + (Amount?.GetHashCode() ?? 0);
+				hashCode = (hashCode * 59) + (PcAmount?.GetHashCode() ?? 0);
                 if (ForeignAmount != null)
                 {
-                    hashCode = (hashCode * 59) + ForeignAmount.GetHashCode();
+                    hashCode = (hashCode * 59) + (ForeignAmount?.GetHashCode() ?? 0);
                 }
                 if (PcForeignAmount != null)
                 {
-                    hashCode = (hashCode * 59) + PcForeignAmount.GetHashCode();
+                    hashCode = (hashCode * 59) + (PcForeignAmount?.GetHashCode() ?? 0);
                 }
-				hashCode = (hashCode * 59) + CurrencyId.GetHashCode();
-				hashCode = (hashCode * 59) + CurrencyCode.GetHashCode();
-				hashCode = (hashCode * 59) + CurrencyName.GetHashCode();
-				hashCode = (hashCode * 59) + CurrencySymbol.GetHashCode();
+				hashCode = (hashCode * 59) + (CurrencyId?.GetHashCode() ?? 0);
+				hashCode = (hashCode * 59) + (CurrencyCode?.GetHashCode() ?? 0);
+				hashCode = (hashCode * 59) + (CurrencyName?.GetHashCode() ?? 0);
+				hashCode = (hashCode * 59) + (CurrencySymbol?.GetHashCode() ?? 0);
                 hashCode = (hashCode * 59) + CurrencyDecimalPlaces.GetHashCode();
-				hashCode = (hashCode * 59) + PrimaryCurrencyId.GetHashCode();
-				hashCode = (hashCode * 59) + PrimaryCurrencyName.GetHashCode();
-				hashCode = (hashCode * 59) + PrimaryCurrencyCode.GetHashCode();
-				hashCode = (hashCode * 59) + PrimaryCurrencySymbol.GetHashCode();
+				hashCode = (hashCode * 59) + (PrimaryCurrencyId?.GetHashCode() ?? 0);
+				hashCode = (hashCode * 59) + (PrimaryCurrencyName?.GetHashCode() ?? 0);
+				hashCode = (hashCode * 59) + (PrimaryCurrencyCode?.GetHashCode() ?? 0);
+				hashCode = (hashCode * 59) + (PrimaryCurrencySymbol?.GetHashCode() ?? 0);
                 hashCode = (hashCode * 59) + PrimaryCurrencyDecimalPlaces.GetHashCode();
                 if (ForeignCurrencyId != null)
                 {
-                    hashCode = (hashCode * 59) + ForeignCurrencyId.GetHashCode();
+                    hashCode = (hashCode * 59) + (ForeignCurrencyId?.GetHashCode() ?? 0);
                 }
                 if (ForeignCurrencyName != null)
                 {
-                    hashCode = (hashCode * 59) + ForeignCurrencyName.GetHashCode();
+                    hashCode = (hashCode * 59) + (ForeignCurrencyName?.GetHashCode() ?? 0);
                 }
                 if (ForeignCurrencyCode != null)
                 {
-                    hashCode = (hashCode * 59) + ForeignCurrencyCode.GetHashCode();
+                    hashCode = (hashCode * 59) + (ForeignCurrencyCode?.GetHashCode() ?? 0);
                 }
                 if (ForeignCurrencySymbol != null)
                 {
-                    hashCode = (hashCode * 59) + ForeignCurrencySymbol.GetHashCode();
+                    hashCode = (hashCode * 59) + (ForeignCurrencySymbol?.GetHashCode() ?? 0);
                 }
                 if (ForeignCurrencyDecimalPlaces != null)
                 {
-                    hashCode = (hashCode * 59) + ForeignCurrencyDecimalPlaces.GetHashCode();
+                    hashCode = (hashCode * 59) + (ForeignCurrencyDecimalPlaces?.GetHashCode() ?? 0);
                 }
-				hashCode = (hashCode * 59) + BudgetId.GetHashCode();
+				hashCode = (hashCode * 59) + (BudgetId?.GetHashCode() ?? 0);
                 if (BudgetName != null)
                 {
-                    hashCode = (hashCode * 59) + BudgetName.GetHashCode();
+                    hashCode = (hashCode * 59) + (BudgetName?.GetHashCode() ?? 0);
                 }
-				hashCode = (hashCode * 59) + CategoryId.GetHashCode();
-				hashCode = (hashCode * 59) + CategoryName.GetHashCode();
-				hashCode = (hashCode * 59) + SourceId.GetHashCode();
-				hashCode = (hashCode * 59) + SourceName.GetHashCode();
+				hashCode = (hashCode * 59) + (CategoryId?.GetHashCode() ?? 0);
+				hashCode = (hashCode * 59) + (CategoryName?.GetHashCode() ?? 0);
+				hashCode = (hashCode * 59) + (SourceId?.GetHashCode() ?? 0);
+				hashCode = (hashCode * 59) + (SourceName?.GetHashCode() ?? 0);
                 if (SourceIban != null)
                 {
-                    hashCode = (hashCode * 59) + SourceIban.GetHashCode();
+                    hashCode = (hashCode * 59) + (SourceIban?.GetHashCode() ?? 0);
                 }
-                hashCode = (hashCode * 59) + SourceType.GetHashCode();
-				hashCode = (hashCode * 59) + DestinationId.GetHashCode();
-				hashCode = (hashCode * 59) + DestinationName.GetHashCode();
+                hashCode = (hashCode * 59) + (SourceType?.GetHashCode() ?? 0);
+				hashCode = (hashCode * 59) + (DestinationId?.GetHashCode() ?? 0);
+				hashCode = (hashCode * 59) + (DestinationName?.GetHashCode() ?? 0);
                 if (DestinationIban != null)
                 {
-                    hashCode = (hashCode * 59) + DestinationIban.GetHashCode();
+                    hashCode = (hashCode * 59) + (DestinationIban?.GetHashCode() ?? 0);
                 }
-                hashCode = (hashCode * 59) + DestinationType.GetHashCode();
+                hashCode = (hashCode * 59) + (DestinationType?.GetHashCode() ?? 0);
                 if (Tags != null)
                 {
-                    hashCode = (hashCode * 59) + Tags.GetHashCode();
+                    hashCode = (hashCode * 59) + (Tags?.GetHashCode() ?? 0);
                 }
                 if (PiggyBankId != null)
                 {
-                    hashCode = (hashCode * 59) + PiggyBankId.GetHashCode();
+                    hashCode = (hashCode * 59) + (PiggyBankId?.GetHashCode() ?? 0);
                 }
                 if (PiggyBankName != null)
                 {
-                    hashCode = (hashCode * 59) + PiggyBankName.GetHashCode();
+                    hashCode = (hashCode * 59) + (PiggyBankName?.GetHashCode() ?? 0);
                 }
                 if (SubscriptionId != null)
                 {
-                    hashCode = (hashCode * 59) + SubscriptionId.GetHashCode();
+                    hashCode = (hashCode * 59) + (SubscriptionId?.GetHashCode() ?? 0);
                 }
                 if (SubscriptionName != null)
                 {
-                    hashCode = (hashCode * 59) + SubscriptionName.GetHashCode();
+                    hashCode = (hashCode * 59) + (SubscriptionName?.GetHashCode() ?? 0);
                 }
                 if (Id != null)
                 {
-                    hashCode = (hashCode * 59) + Id.GetHashCode();
+                    hashCode = (hashCode * 59) + (Id?.GetHashCode() ?? 0);
                 }
                 return hashCode;
             }
