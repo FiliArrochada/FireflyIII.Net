@@ -187,6 +187,15 @@ value`). Checked against a demo server: a bad token now gives `401 Unauthorized`
   RFC 3339.
 - The test suite never hits the network — Refit slice tests use a capturing handler that records
   the outgoing request and returns canned JSON.
+- `SpecContractTests` check the SDK against the vendored spec it is pinned to (`api/`), offline:
+  every operation has a Refit method and back, with the same path and query parameters by wire
+  name, and every schema property has a model property with the same JSON name and a compatible
+  type, and back. Each test lists all the drift it finds in one failure. The deliberate
+  differences in these Notes, the obsolete autocomplete routes, the v2 routes and fields kept
+  for compatibility are in the test's commented allow-lists; when a new spec is vendored, point
+  `OpenApiSpec.FileName` at it.
+- `CurrencyStore.Primary` and `CurrencyUpdate.Primary` send `primary`, the name the spec gave
+  `default` in 6.3.0; `VarDefault` still sends `default` and is kept for existing callers.
 
 ## Development
 

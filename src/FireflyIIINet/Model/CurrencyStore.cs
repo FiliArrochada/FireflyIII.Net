@@ -80,12 +80,24 @@ namespace FireflyIIINet.Model
 
         /// <summary>
         /// Make this currency the default currency.
+        /// Sent as <c>default</c>, the name the spec replaced with <c>primary</c> in Firefly III 6.3.0: use <see cref="Primary"/>.
         /// </summary>
         /// <value>Make this currency the default currency.</value>
         /// <example>false</example>
         [DataMember(Name = "default", EmitDefaultValue = true)]
         [JsonPropertyName("default")]
         public bool VarDefault { get; set; }
+
+        /// <summary>
+        /// Make this currency the primary currency (the spec's <c>primary</c>, which replaced
+        /// <c>default</c>, still sent by <see cref="VarDefault"/>, in Firefly III 6.3.0).
+        /// Left out of the request while null.
+        /// </summary>
+        /// <example>true</example>
+        [DataMember(Name = "primary", EmitDefaultValue = false)]
+        [JsonPropertyName("primary")]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        public bool? Primary { get; set; }
 
         /// <summary>
         /// Gets or Sets Code
@@ -130,6 +142,7 @@ namespace FireflyIIINet.Model
             sb.Append("class CurrencyStore {\n");
             sb.Append("  Enabled: ").Append(Enabled).Append("\n");
             sb.Append("  VarDefault: ").Append(VarDefault).Append("\n");
+            sb.Append("  Primary: ").Append(Primary).Append("\n");
             sb.Append("  Code: ").Append(Code).Append("\n");
             sb.Append("  Name: ").Append(Name).Append("\n");
             sb.Append("  Symbol: ").Append(Symbol).Append("\n");
@@ -178,6 +191,10 @@ namespace FireflyIIINet.Model
                     VarDefault.Equals(input.VarDefault)
                 ) && 
                 (
+                    Primary == input.Primary ||
+                    Primary.Equals(input.Primary)
+                ) && 
+                (
                     Code == input.Code ||
 					Code.Equals(input.Code)
                 ) && 
@@ -206,6 +223,7 @@ namespace FireflyIIINet.Model
                 int hashCode = 41;
                 hashCode = (hashCode * 59) + Enabled.GetHashCode();
                 hashCode = (hashCode * 59) + VarDefault.GetHashCode();
+                hashCode = (hashCode * 59) + Primary.GetHashCode();
 				hashCode = (hashCode * 59) + Code.GetHashCode();
 				hashCode = (hashCode * 59) + Name.GetHashCode();
 				hashCode = (hashCode * 59) + Symbol.GetHashCode();
