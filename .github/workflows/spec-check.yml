@@ -49,6 +49,9 @@ jobs:
       - name: Open, update, or close spec-check issue
         env:
           GH_TOKEN: ${{ github.token }}
+          # The person issues are assigned to (a repo or org variable): the repo owner is an
+          # organization, which GitHub cannot assign. Unset, the issue is opened unassigned.
+          ASSIGNEE: ${{ vars.ISSUE_ASSIGNEE }}
         run: |
           existing=$(gh issue list --repo "$GITHUB_REPOSITORY" --label spec-check --state open \
             --json number --jq '.[0].number // empty' || true)
@@ -69,7 +72,7 @@ jobs:
             if [ -n "$existing" ]; then
               # Assigning is what notifies the owner: an issue opened by github-actions[bot] reaches nobody
               # who is not watching the repo for issues. Re-applied here for issues opened before this.
-              gh issue edit "$existing" --repo "$GITHUB_REPOSITORY" --add-assignee "$GITHUB_REPOSITORY_OWNER" || true
+              gh issue edit "$existing" --repo "$GITHUB_REPOSITORY" ${ASSIGNEE:+--add-assignee "$ASSIGNEE"} || true
               gh issue comment "$existing" --repo "$GITHUB_REPOSITORY" --body-file issue-body.md
             else
               gh label create spec-check --repo "$GITHUB_REPOSITORY" \
@@ -78,7 +81,7 @@ jobs:
               gh issue create --repo "$GITHUB_REPOSITORY" \
                 --title "New upstream Firefly III API specs available" \
                 --label spec-check --body-file issue-body.md \
-                --assignee "$GITHUB_REPOSITORY_OWNER"
+                ${ASSIGNEE:+--assignee "$ASSIGNEE"}
             fi
           elif [ -n "$existing" ]; then
             gh issue close "$existing" --repo "$GITHUB_REPOSITORY" \
